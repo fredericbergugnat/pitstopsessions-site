@@ -18,10 +18,9 @@ function smtp_mailer(): PHPMailer
     $m->Username = cfg('smtp.user');
     $m->Password = cfg('smtp.pass');
     $m->CharSet = 'UTF-8';
-    // Message-ID and HELO on our own domain instead of the shared server's name (helps spam filters).
+    // Message-ID on our own domain instead of the shared server's name (helps spam filters).
     $host = parse_url((string)cfg('base_url'), PHP_URL_HOST) ?: 'pitstopsessions.com';
     $m->Hostname = $host;
-    $m->Helo = $host;
     $m->setFrom(cfg('smtp.from', cfg('smtp.user')), cfg('smtp.from_name', 'Pit Stop Sessions'));
     return $m;
 }
