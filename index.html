@@ -122,6 +122,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
    <a href="#sessions"><span lang="en">Sessions</span><span lang="fr">Sessions</span></a>
    <a href="#custom"><span lang="en">Custom</span><span lang="fr">Sur mesure</span></a>
    <a href="#coaches"><span lang="en">Coaches</span><span lang="fr">Coachs</span></a>
+   <a href="/login.php"><span lang="en">Log in</span><span lang="fr">Connexion</span></a>
   </div>
   <div class="lang" role="group" aria-label="Language">
    <button type="button" id="l-en" aria-pressed="true">EN</button>
@@ -344,13 +345,14 @@ function setLang(l){
  document.getElementById('l-en').setAttribute('aria-pressed',l==='en');
  document.getElementById('l-fr').setAttribute('aria-pressed',l==='fr');
  try{localStorage.setItem('ps-lang',l)}catch(e){}
+ document.cookie='ps_lang='+l+';path=/;max-age=31536000;samesite=lax';
  draw();
 }
 document.getElementById('l-en').addEventListener('click',()=>setLang('en'));
 document.getElementById('l-fr').addEventListener('click',()=>setLang('fr'));
 for(const f of document.querySelectorAll('form'))f.addEventListener('submit',e=>{e.preventDefault();f.classList.add('sent')});
 let start='en';
-try{start=localStorage.getItem('ps-lang')||((navigator.language||'').startsWith('fr')?'fr':'en')}catch(e){}
+try{const m=document.cookie.match(/(?:^|; )ps_lang=(en|fr)/);start=localStorage.getItem('ps-lang')||(m&&m[1])||((navigator.language||'').startsWith('fr')?'fr':'en')}catch(e){}
 setLang(start);
 }
 </script>
