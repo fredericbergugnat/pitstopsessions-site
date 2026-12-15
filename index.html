@@ -113,6 +113,9 @@ textarea{min-height:110px;resize:vertical}
 .coach svg.board2{width:100%;height:auto;display:block;margin-bottom:24px}
 
 footer{background:var(--teal);color:#cfe5e6;padding:28px max(5vw,16px);font-size:15px}
+.ig{display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none;min-height:44px}
+nav .ig{padding:0 4px}
+.fl{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
 </head>
@@ -130,6 +133,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
    <a href="#coaches"><span lang="en">Coaches</span><span lang="fr">Coachs</span></a>
    <a href="/login.php"><span lang="en">Log in</span><span lang="fr">Connexion</span></a>
   </div>
+  <a class="ig" href="https://www.instagram.com/pitstopsessions/" target="_blank" rel="noopener" aria-label="Instagram @pitstopsessions"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a>
   <div class="lang" role="group" aria-label="Language">
    <button type="button" id="l-en" aria-pressed="true">EN</button>
    <button type="button" id="l-fr" aria-pressed="false">FR</button>
@@ -326,7 +330,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <footer>
  <div class="wrap">
   <span>Pit Stop Sessions, Kuala Lumpur</span>
-  <a href="mailto:contact@pitstopsessions.com">contact@pitstopsessions.com</a>
+  <span class="fl"><a class="ig" href="https://www.instagram.com/pitstopsessions/" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>@pitstopsessions</a>
+  <a href="mailto:contact@pitstopsessions.com">contact@pitstopsessions.com</a></span>
  </div>
 </footer>
 
