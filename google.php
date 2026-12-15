@@ -67,7 +67,7 @@ if (!$u && ($u = find_user('email', $email))) {
 }
 if ($u) {
     // The name is the one Google sends, as it is.
-    q('UPDATE users SET avatar_url = ?, name = CASE WHEN ? <> \'\' THEN ? ELSE name END WHERE id = ?', [$avatar, $name, $name, $u['id']]);
+    q('UPDATE users SET avatar_url = ?, name = ? WHERE id = ?', [$avatar, $name !== '' ? $name : $u['name'], $u['id']]);
     $u = find_user('id', $u['id']);
 } else {
     $u = create_user($email, $name, null, $gid, $avatar, true);
