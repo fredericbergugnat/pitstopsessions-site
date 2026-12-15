@@ -18,6 +18,10 @@ function smtp_mailer(): PHPMailer
     $m->Username = cfg('smtp.user');
     $m->Password = cfg('smtp.pass');
     $m->CharSet = 'UTF-8';
+    // Message-ID and HELO on our own domain instead of the shared server's name (helps spam filters).
+    $host = parse_url((string)cfg('base_url'), PHP_URL_HOST) ?: 'pitstopsessions.com';
+    $m->Hostname = $host;
+    $m->Helo = $host;
     $m->setFrom(cfg('smtp.from', cfg('smtp.user')), cfg('smtp.from_name', 'Pit Stop Sessions'));
     return $m;
 }
@@ -33,7 +37,7 @@ function send_notice(string $subject, string $text, ?string $replyTo = null): bo
     try {
         $m = smtp_mailer();
         $m->addAddress($to);
-        if ($replyTo) $m->addReplyTo($replyTo);
+        // No Reply-To to an outside address: spam filters dislike it. The visitor's contact is in the text.
         $m->Subject = $subject;
         $m->Body = $text;
         $m->send();
