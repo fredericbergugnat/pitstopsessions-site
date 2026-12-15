@@ -65,7 +65,8 @@ function login_user(array $u): void
     $_SESSION['uid'] = (int)$u['id'];
     // The admin list in the config decides who is admin.
     $role = is_admin_email($u['email']) ? 'admin' : ($u['role'] === 'admin' ? 'member' : $u['role']);
-    q('UPDATE users SET last_login_at = ?, role = ? WHERE id = ?', [now(), $role, $u['id']]);
+    $name = clean_name((string)$u['name']);
+    q('UPDATE users SET last_login_at = ?, role = ?, name = ? WHERE id = ?', [now(), $role, $name, $u['id']]);
 }
 
 function logout_user(): void
@@ -78,7 +79,14 @@ function logout_user(): void
 function current_user(): ?array
 {
     static $u = false;
-    if ($u === false) $u = isset($_SESSION['uid']) ? find_user('id', $_SESSION['uid']) : null;
+    if ($u === false) {
+        $u = isset($_SESSION['uid']) ? find_user('id', $_SESSION['uid']) : null;
+        if ($u && ($clean = clean_name((string)$u['name'])) !== $u['name']) {
+            // Older accounts may still hold a Google nickname in quotes: fix them on sight.
+            q('UPDATE users SET name = ? WHERE id = ?', [$clean, $u['id']]);
+            $u['name'] = $clean;
+        }
+    }
     return $u;
 }
 

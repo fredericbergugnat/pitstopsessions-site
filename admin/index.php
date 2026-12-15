@@ -4,7 +4,7 @@ require_admin();
 $users = q('SELECT * FROM users ORDER BY created_at DESC')->fetchAll();
 $rows = '';
 foreach ($users as $x) {
-    $rows .= '<tr><td>' . h($x['name']) . '</td><td>' . h($x['email']) . '</td>'
+    $rows .= '<tr><td>' . h(clean_name((string)$x['name'])) . '</td><td>' . h($x['email']) . '</td>'
         . '<td>' . h(implode(' + ', array_filter([$x['password_hash'] ? t('email') : null, $x['google_id'] ? 'Google' : null]))) . '</td>'
         . '<td>' . h($x['email_verified_at'] ? t('yes') : t('no')) . '</td>'
         . '<td>' . h(t($x['role'] === 'admin' ? 'role_admin' : 'role_member')) . '</td>'
