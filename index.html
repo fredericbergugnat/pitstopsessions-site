@@ -73,6 +73,7 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 .date span{font-size:14px;text-transform:none}
 .row h3{margin:0 0 4px}
 .row .meta{color:#b9d6d8;font-size:15px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.meta .who{background:#ffffff1a;border-radius:6px;padding:0 8px;color:#fff}
 .chip{display:inline-block;background:var(--yel);color:#10262d;font-weight:700;font-size:13px;border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:2px}
 .seats{font-size:15px;color:#fff;white-space:nowrap}
 .row .btn{min-height:44px;padding:10px 18px}
@@ -341,14 +342,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <script>
 {
 const S=[
- {id:'breathe',t:['Breathe out the week','Expirer la semaine'],f:'kl',once:false},
- {id:'posture',t:['Stand like you mean it: posture before you speak','Se tenir droit avant de parler'],f:'kl',once:true},
- {id:'kick',t:['Kick, breathe, sit: kickboxing to empty the head','Frapper, respirer, s\u2019asseoir : le kickboxing pour vider la tête'],f:'kl',once:false},
- {id:'writing',t:['Unstick your writing','Débloquer son écriture'],f:'live',once:true},
- {id:'reset',t:['Five-minute reset for busy days','Cinq minutes pour souffler les jours chargés'],f:'rec',once:false}
+ {id:'breathe',g:'group',max:8,t:['Breathe out the week','Expirer la semaine'],f:'kl',once:false},
+ {id:'posture',g:'group',max:6,t:['Stand like you mean it: posture before you speak','Se tenir droit avant de parler'],f:'kl',once:true},
+ {id:'kick',g:'group',max:10,t:['Kick, breathe, sit: kickboxing to empty the head','Frapper, respirer, s\u2019asseoir : le kickboxing pour vider la tête'],f:'kl',once:false},
+ {id:'writing',g:'group',max:8,t:['Unstick your writing','Débloquer son écriture'],f:'live',once:true},
+ {id:'reset',g:'self',max:0,t:['Five-minute reset for busy days','Cinq minutes pour souffler les jours chargés'],f:'rec',once:false}
 ];
 const F={kl:['In person','En personne'],live:['Live online','En ligne en direct'],rec:['Recorded','Replay']};
 const board=document.getElementById('board');
+const G=(x,i)=>x.g==='self'?(i?'En autonomie':'Self-paced'):x.g==='solo'?(i?'En solo (1:1)':'One to one'):(i?`Groupe, ${x.max} pers. max`:`Group, max ${x.max} people`);
 let filt='all';
 const L=()=>document.documentElement.lang==='fr'?1:0;
 function draw(){
@@ -356,7 +358,7 @@ function draw(){
  board.innerHTML=S.filter(x=>filt==='all'||x.f===filt).map(x=>`<div class="row">
   <div class="date soon"><b>${i?'Bientôt':'Soon'}</b></div>
   <div><h3>${x.t[i]}${x.once?`<span class="chip">${i?'Une seule fois':'One time only'}</span>`:''}</h3>
-  <div class="meta"><span>${F[x.f][i]}</span><span>60 min</span></div></div>
+  <div class="meta"><span class="who">${G(x,i)}</span><span>${F[x.f][i]}</span><span>60 min</span></div></div>
   <div class="right"><button type="button" class="btn" data-n="${x.id}">${i?'Me prévenir':'Notify me'}</button></div></div>`).join('');
  const sel=document.getElementById('n-session'),v=sel.value;
  sel.innerHTML=`<option value="any">${i?'N\u2019importe laquelle':'Any session'}</option>`+S.map(x=>`<option value="${x.id}">${x.t[i]}</option>`).join('');
