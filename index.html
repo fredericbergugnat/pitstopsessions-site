@@ -94,7 +94,13 @@ textarea{min-height:110px;resize:vertical}
 .pick label{font-weight:400;display:flex;align-items:center;gap:8px;background:var(--paper);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
 .pick input{width:auto;min-height:0;accent-color:var(--teal)}
 .ok{display:none;background:var(--yel);color:#10262d;border-radius:10px;padding:12px 14px;font-size:15px}
-form.sent .ok{display:block}
+.ok:not(:empty){display:block}
+.ok.err{background:#fde2e2;color:#7a1a1a}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.notify{margin-top:18px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;align-items:end}
+.notify .ok{grid-column:1/-1}
+@media(max-width:760px){.notify{grid-template-columns:1fr}}
+.date.soon b{font-size:18px;line-height:1.2}
 
 /* coaches */
 .coach{background:var(--teal2);color:#fff}
@@ -228,8 +234,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="head">
    <div>
     <h2><span lang="en">Next sessions</span><span lang="fr">Prochaines sessions</span></h2>
-    <p style="margin:0" lang="en">Ready-made sessions on one theme. Some run only once, and we never know when they come back.</p>
-    <p style="margin:0" lang="fr">Des sessions prêtes, sur un thème. Certaines n'ont lieu qu'une fois, sans savoir quand elles reviendront.</p>
+    <p style="margin:0" lang="en">Ready-made sessions on one theme. New dates are coming soon: some sessions run only once, so leave your email to hear first.</p>
+    <p style="margin:0" lang="fr">Des sessions prêtes, sur un thème. Les prochaines dates arrivent bientôt : certaines sessions n'ont lieu qu'une fois, alors laisse ton e-mail pour être prévenu en premier.</p>
    </div>
    <div class="filters" role="group" aria-label="Format">
     <button type="button" data-f="all" aria-pressed="true"><span lang="en">All</span><span lang="fr">Toutes</span></button>
@@ -239,7 +245,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
    </div>
   </div>
   <div class="board" id="board"></div>
-  <p class="note"><span lang="en">Sample sessions and dates, to show the layout.</span><span lang="fr">Sessions et dates d'exemple, pour montrer la mise en page.</span></p>
+  <form id="f-notify" class="notify" data-type="notify" novalidate>
+   <label for="n-session"><span lang="en">Tell me when this session has a date</span><span lang="fr">Préviens-moi quand cette session a une date</span>
+    <select id="n-session" name="session"></select></label>
+   <label for="n-mail"><span lang="en">Email</span><span lang="fr">E-mail</span>
+    <input id="n-mail" name="contact" type="email" autocomplete="email" required></label>
+   <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <button class="btn" type="submit"><span lang="en">Notify me</span><span lang="fr">Me prévenir</span></button>
+   <div class="ok" role="status"></div>
+  </form>
  </div>
 </section>
 
@@ -256,20 +270,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <li>Le trac avant une prise de parole</li><li>Le blocage d'écriture</li><li>Le sommeil et les pensées qui tournent</li><li>L'énergie à 15 h</li><li>La posture et la présence</li><li>Une équipe à bout</li>
    </ul>
   </div>
-  <form id="f-custom" novalidate>
+  <form id="f-custom" data-type="custom" novalidate>
    <label for="c-need"><span lang="en">What would you like to sort out?</span><span lang="fr">Qu'est-ce que tu veux régler ?</span>
-    <textarea id="c-need" required></textarea></label>
+    <textarea id="c-need" name="message" required maxlength="2000"></textarea></label>
    <div>
     <div style="font-weight:700;font-size:15px;margin-bottom:6px"><span lang="en">For</span><span lang="fr">Pour</span></div>
     <div class="pick">
-     <label><input type="radio" name="who" id="c-solo" checked><span lang="en">Just me</span><span lang="fr">Moi seul</span></label>
-     <label><input type="radio" name="who" id="c-group"><span lang="en">A group</span><span lang="fr">Un groupe</span></label>
+     <label><input type="radio" name="who" value="solo" id="c-solo" checked><span lang="en">Just me</span><span lang="fr">Moi seul</span></label>
+     <label><input type="radio" name="who" value="group" id="c-group"><span lang="en">A group</span><span lang="fr">Un groupe</span></label>
     </div>
    </div>
    <label for="c-mail"><span lang="en">Email or WhatsApp</span><span lang="fr">E-mail ou WhatsApp</span>
-    <input id="c-mail" required></label>
+    <input id="c-mail" name="contact" autocomplete="email" required maxlength="190"></label>
+   <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
    <button class="btn" type="submit"><span lang="en">Send my request</span><span lang="fr">Envoyer ma demande</span></button>
-   <div class="ok" role="status"><span lang="en">Preview only: this form is not connected yet.</span><span lang="fr">Aperçu : ce formulaire n'est pas encore branché.</span></div>
+   <div class="ok" role="status"></div>
   </form>
  </div>
 </section>
@@ -296,12 +311,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <text x="26" y="112" font-family="Archivo,sans-serif" font-weight="900" font-stretch="125%" font-size="34" fill="#ffffff" lang="en">HERE  60'</text>
     <text x="26" y="112" font-family="Archivo,sans-serif" font-weight="900" font-stretch="125%" font-size="34" fill="#ffffff" lang="fr">ICI  60'</text>
    </svg>
-   <form id="f-coach" novalidate>
-    <label for="k-name"><span lang="en">Your name</span><span lang="fr">Ton nom</span><input id="k-name" required></label>
-    <label for="k-topic"><span lang="en">The session you would run</span><span lang="fr">La session que tu animerais</span><textarea id="k-topic" required></textarea></label>
-    <label for="k-mail"><span lang="en">Email or WhatsApp</span><span lang="fr">E-mail ou WhatsApp</span><input id="k-mail" required></label>
+   <form id="f-coach" data-type="coach" novalidate>
+    <label for="k-name"><span lang="en">Your name</span><span lang="fr">Ton nom</span><input id="k-name" name="name" autocomplete="name" required maxlength="120"></label>
+    <label for="k-topic"><span lang="en">The session you would run</span><span lang="fr">La session que tu animerais</span><textarea id="k-topic" name="message" required maxlength="2000"></textarea></label>
+    <label for="k-mail"><span lang="en">Email or WhatsApp</span><span lang="fr">E-mail ou WhatsApp</span><input id="k-mail" name="contact" autocomplete="email" required maxlength="190"></label>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button class="btn" type="submit"><span lang="en">Propose my session</span><span lang="fr">Proposer ma session</span></button>
-    <div class="ok" role="status"><span lang="en">Preview only: this form is not connected yet.</span><span lang="fr">Aperçu : ce formulaire n'est pas encore branché.</span></div>
+    <div class="ok" role="status"></div>
    </form>
   </div>
  </div>
@@ -317,12 +333,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <script>
 {
 const S=[
- {d:'09',m:['Jan','janv.'],t:['Breathe out the week','Expirer la semaine'],f:'kl',w:['Friday 7 pm, Bangsar','Vendredi 19 h, Bangsar'],s:4,once:false},
- {d:'14',m:['Jan','janv.'],t:['Stand like you mean it: posture before you speak','Se tenir droit avant de parler'],f:'kl',w:['Wednesday 12:30, KL city centre','Mercredi 12 h 30, centre de KL'],s:6,once:true},
- {d:'18',m:['Jan','janv.'],t:['Kick, breathe, sit: kickboxing to empty the head','Frapper, respirer, s’asseoir : le kickboxing pour vider la tête'],f:'kl',w:['Sunday 9 am, gym','Dimanche 9 h, salle'],s:8,once:false},
- {d:'21',m:['Jan','janv.'],t:['Unstick your writing','Débloquer son écriture'],f:'live',w:['Wednesday 8 pm, on Zoom','Mercredi 20 h, sur Zoom'],s:10,once:true},
- {d:'25',m:['Jan','janv.'],t:['Cold water, calm head: a first cold dip','Eau froide, tête calme : un premier bain froid'],f:'kl',w:['Sunday 8 am, outdoors','Dimanche 8 h, en extérieur'],s:5,once:true},
- {d:'∞',m:['Anytime','Quand tu veux'],t:['Five-minute reset for busy days','Cinq minutes pour souffler les jours chargés'],f:'rec',w:['Recorded, watch when you like','Enregistrée, à voir quand tu veux'],s:null,once:false}
+ {id:'breathe',t:['Breathe out the week','Expirer la semaine'],f:'kl',once:false},
+ {id:'posture',t:['Stand like you mean it: posture before you speak','Se tenir droit avant de parler'],f:'kl',once:true},
+ {id:'kick',t:['Kick, breathe, sit: kickboxing to empty the head','Frapper, respirer, s\u2019asseoir : le kickboxing pour vider la tête'],f:'kl',once:false},
+ {id:'writing',t:['Unstick your writing','Débloquer son écriture'],f:'live',once:true},
+ {id:'cold',t:['Cold water, calm head: a first cold dip','Eau froide, tête calme : un premier bain froid'],f:'kl',once:true},
+ {id:'reset',t:['Five-minute reset for busy days','Cinq minutes pour souffler les jours chargés'],f:'rec',once:false}
 ];
 const F={kl:['In person','En personne'],live:['Live online','En ligne en direct'],rec:['Recorded','Replay']};
 const board=document.getElementById('board');
@@ -331,12 +347,15 @@ const L=()=>document.documentElement.lang==='fr'?1:0;
 function draw(){
  const i=L();
  board.innerHTML=S.filter(x=>filt==='all'||x.f===filt).map(x=>`<div class="row">
-  <div class="date"><b>${x.d}</b><span>${x.m[i]}</span></div>
+  <div class="date soon"><b>${i?'Bientôt':'Soon'}</b></div>
   <div><h3>${x.t[i]}${x.once?`<span class="chip">${i?'Une seule fois':'One time only'}</span>`:''}</h3>
-  <div class="meta"><span>${F[x.f][i]}</span><span>${x.w[i]}</span><span>60 min</span></div></div>
-  <div class="right"><span class="seats">${x.s==null?(i?'Accès immédiat':'Instant access'):(i?`${x.s} places restantes`:`${x.s} spots left`)}</span>
-  <a class="btn" href="#custom">${x.f==='rec'?(i?'Regarder':'Watch'):(i?'Réserver':'Book')}</a></div></div>`).join('');
+  <div class="meta"><span>${F[x.f][i]}</span><span>60 min</span></div></div>
+  <div class="right"><button type="button" class="btn" data-n="${x.id}">${i?'Me prévenir':'Notify me'}</button></div></div>`).join('');
+ const sel=document.getElementById('n-session'),v=sel.value;
+ sel.innerHTML=`<option value="any">${i?'N\u2019importe laquelle':'Any session'}</option>`+S.map(x=>`<option value="${x.id}">${x.t[i]}</option>`).join('');
+ if(v)sel.value=v;
 }
+board.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;document.getElementById('n-session').value=b.dataset.n;document.getElementById('f-notify').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});document.getElementById('n-mail').focus({preventScroll:true})});
 for(const b of document.querySelectorAll('.filters button')){
  b.addEventListener('click',()=>{filt=b.dataset.f;for(const o of document.querySelectorAll('.filters button'))o.setAttribute('aria-pressed',o===b);draw()});
 }
@@ -350,7 +369,22 @@ function setLang(l){
 }
 document.getElementById('l-en').addEventListener('click',()=>setLang('en'));
 document.getElementById('l-fr').addEventListener('click',()=>setLang('fr'));
-for(const f of document.querySelectorAll('form'))f.addEventListener('submit',e=>{e.preventDefault();f.classList.add('sent')});
+const MSG={ok:['Thanks, it is on its way. We will get back to you soon.','Merci, c\u2019est envoyé. On te répond très vite.'],okn:['Done. You will be among the first to know.','C\u2019est noté. Tu seras parmi les premiers prévenus.'],miss:['Fill in every field.','Remplis tous les champs.'],err:['That did not go through. Try again, or write to contact@pitstopsessions.com.','L\u2019envoi n\u2019a pas marché. Réessaie, ou écris à contact@pitstopsessions.com.'],busy:['Too many messages in a short time. Try again later.','Trop de messages en peu de temps. Réessaie plus tard.']};
+for(const f of document.querySelectorAll('form[data-type]'))f.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const out=f.querySelector('.ok'),btn=f.querySelector('button[type=submit]'),i=L();
+ const say=(k,bad)=>{out.textContent=MSG[k][i];out.classList.toggle('err',!!bad)};
+ for(const el of f.querySelectorAll('[required]'))if(!el.value.trim()){say('miss',1);el.focus();return}
+ const fd=new FormData(f);fd.append('type',f.dataset.type);fd.append('lang',i?'fr':'en');
+ btn.disabled=true;
+ try{
+  const r=await fetch('/contact.php',{method:'POST',body:fd,headers:{Accept:'application/json'}});
+  const j=await r.json().catch(()=>({}));
+  if(r.ok&&j.ok){say(f.dataset.type==='notify'?'okn':'ok');f.reset();if(f.id==='f-notify')draw()}
+  else say(r.status===429?'busy':j.error==='fields'?'miss':'err',1);
+ }catch(_){say('err',1)}
+ btn.disabled=false;
+});
 let start='en';
 try{const m=document.cookie.match(/(?:^|; )ps_lang=(en|fr)/);start=localStorage.getItem('ps-lang')||(m&&m[1])||((navigator.language||'').startsWith('fr')?'fr':'en')}catch(e){}
 setLang(start);

@@ -12,6 +12,7 @@ function db(): PDO
     ]);
     try {
         $pdo->query('SELECT name_locked FROM users LIMIT 1');
+        $pdo->query('SELECT 1 FROM requests LIMIT 1');
     } catch (PDOException $e) {
         migrate($pdo);
     }
@@ -53,6 +54,20 @@ function migrate(PDO $pdo): void
         token_hash CHAR(64) NOT NULL UNIQUE,
         expires_at DATETIME NOT NULL,
         used_at DATETIME NULL
+    )$tail");
+
+    // Messages sent from the public site: custom session, coach, notify me.
+    $pdo->exec("CREATE TABLE IF NOT EXISTS requests (
+        id $id,
+        type VARCHAR(10) NOT NULL,
+        name VARCHAR(120) NOT NULL DEFAULT '',
+        contact VARCHAR(190) NOT NULL,
+        message TEXT NULL,
+        details VARCHAR(190) NULL,
+        lang VARCHAR(2) NOT NULL DEFAULT 'en',
+        ip VARCHAR(45) NOT NULL,
+        status VARCHAR(10) NOT NULL DEFAULT 'new',
+        created_at DATETIME NOT NULL
     )$tail");
 
     $pdo->exec("CREATE TABLE IF NOT EXISTS login_attempts (

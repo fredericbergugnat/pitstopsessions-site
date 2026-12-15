@@ -7,6 +7,43 @@ require __DIR__ . '/lib/PHPMailer/SMTP.php';
 
 use PHPMailer\PHPMailer\PHPMailer;
 
+function smtp_mailer(): PHPMailer
+{
+    $m = new PHPMailer(true);
+    $m->isSMTP();
+    $m->Host = cfg('smtp.host', 'smtp.hostinger.com');
+    $m->Port = (int)cfg('smtp.port', 465);
+    $m->SMTPSecure = cfg('smtp.secure', PHPMailer::ENCRYPTION_SMTPS);
+    $m->SMTPAuth = true;
+    $m->Username = cfg('smtp.user');
+    $m->Password = cfg('smtp.pass');
+    $m->CharSet = 'UTF-8';
+    $m->setFrom(cfg('smtp.from', cfg('smtp.user')), cfg('smtp.from_name', 'Pit Stop Sessions'));
+    return $m;
+}
+
+// Plain-text note to the site's own inbox, with Reply-To set to the visitor when they gave an email.
+function send_notice(string $subject, string $text, ?string $replyTo = null): bool
+{
+    $to = cfg('notify_email', cfg('smtp.from', cfg('smtp.user')));
+    if ($log = cfg('mail_log')) {
+        file_put_contents($log, "TO: $to\nREPLY-TO: $replyTo\nSUBJECT: $subject\n$text\n----\n", FILE_APPEND);
+        return true;
+    }
+    try {
+        $m = smtp_mailer();
+        $m->addAddress($to);
+        if ($replyTo) $m->addReplyTo($replyTo);
+        $m->Subject = $subject;
+        $m->Body = $text;
+        $m->send();
+        return true;
+    } catch (Throwable $e) {
+        error_log('Mail error: ' . $e->getMessage());
+        return false;
+    }
+}
+
 function send_mail(string $to, string $name, string $subject, string $text, string $link, string $button): bool
 {
     $html = '<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.5;color:#10262d;max-width:520px">'
@@ -22,17 +59,8 @@ function send_mail(string $to, string $name, string $subject, string $text, stri
         return true;
     }
 
-    $m = new PHPMailer(true);
     try {
-        $m->isSMTP();
-        $m->Host = cfg('smtp.host', 'smtp.hostinger.com');
-        $m->Port = (int)cfg('smtp.port', 465);
-        $m->SMTPSecure = cfg('smtp.secure', PHPMailer::ENCRYPTION_SMTPS);
-        $m->SMTPAuth = true;
-        $m->Username = cfg('smtp.user');
-        $m->Password = cfg('smtp.pass');
-        $m->CharSet = 'UTF-8';
-        $m->setFrom(cfg('smtp.from', cfg('smtp.user')), cfg('smtp.from_name', 'Pit Stop Sessions'));
+        $m = smtp_mailer();
         $m->addAddress($to, $name);
         $m->isHTML(true);
         $m->Subject = $subject;
@@ -41,7 +69,7 @@ function send_mail(string $to, string $name, string $subject, string $text, stri
         $m->send();
         return true;
     } catch (Throwable $e) {
-        error_log('Mail error: ' . $m->ErrorInfo);
+        error_log('Mail error: ' . $e->getMessage());
         return false;
     }
 }

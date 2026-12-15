@@ -26,6 +26,9 @@ return [
         'from_name' => 'Pit Stop Sessions',
     ],
 
+    // Where homepage form messages go (optional, defaults to smtp.from).
+    'notify_email' => 'contact@pitstopsessions.com',
+
     // Google Cloud Console > APIs & Services > Credentials > OAuth client ID (Web application).
     // Leave client_id empty to hide the Google button.
     'google' => [
