@@ -33,6 +33,7 @@ set_exception_handler(function (Throwable $e) {
 });
 
 header('X-Frame-Options: DENY');
+header('Cache-Control: no-store, private');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: strict-origin-when-cross-origin');
 

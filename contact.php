@@ -18,8 +18,9 @@ if ($origin !== '' && parse_url($origin, PHP_URL_HOST) !== parse_url(cfg('base_u
     reply(403, ['ok' => false]);
 }
 
-// Bots fill the hidden field: answer OK and keep nothing.
-if (trim((string)($_POST['website'] ?? '')) !== '') reply(200, ['ok' => true]);
+// Bots tend to fill the hidden field. Keep the message anyway, marked as spam, so a real person
+// whose browser autofilled it is never lost; only skip the email.
+$spam = trim((string)($_POST['ps_hpx'] ?? $_POST['website'] ?? '')) !== '';
 
 $type = (string)($_POST['type'] ?? '');
 $field = fn(string $k, int $max) => mb_substr(trim((string)($_POST[$k] ?? '')), 0, $max);
@@ -45,8 +46,9 @@ if ($type === 'custom') {
 $recent = (int)q('SELECT COUNT(*) FROM requests WHERE ip = ? AND created_at > ?', [client_ip(), now(-3600)])->fetchColumn();
 if ($recent >= 8) reply(429, ['ok' => false]);
 
-q('INSERT INTO requests (type, name, contact, message, details, lang, ip, created_at) VALUES (?,?,?,?,?,?,?,?)',
-    [$type, $name, $contact, $message ?: null, $details, $lang, client_ip(), now()]);
+q('INSERT INTO requests (type, name, contact, message, details, lang, ip, status, created_at) VALUES (?,?,?,?,?,?,?,?,?)',
+    [$type, $name, $contact, $message ?: null, $details, $lang, client_ip(), $spam ? 'spam' : 'new', now()]);
+if ($spam) reply(200, ['ok' => true]);
 
 $labels = ['custom' => 'Custom session request', 'coach' => 'Coach proposal', 'notify' => 'Notify me'];
 $text = $labels[$type] . "\n\n"
