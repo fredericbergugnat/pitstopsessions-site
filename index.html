@@ -49,7 +49,8 @@ nav.open #menu-btn span{background:transparent}
 nav.open #menu-btn span::before{transform:rotate(45deg)}nav.open #menu-btn span::after{transform:rotate(-45deg)}
 @media(max-width:760px){
  nav .wrap{gap:8px}
- .logo{font-size:16px}
+ .logo{flex-direction:column;align-items:flex-start;gap:2px;font-size:12px;line-height:1.1}
+ .logo svg{width:30px;height:30px}
  #menu-btn{display:inline-flex}
  nav .links{display:none;order:5;flex-basis:100%;flex-direction:column;gap:0;padding:8px 0 6px;border-top:1px solid #ffffff2a;margin-top:6px}
  nav.open .links{display:flex}
