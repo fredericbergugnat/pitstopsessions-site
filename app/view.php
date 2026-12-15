@@ -36,13 +36,6 @@ function page(string $title, string $body, bool $wide = false): void
         . '<main class="' . ($wide ? 'wide' : 'card') . '">' . $body . '</main></body></html>';
 }
 
-function clean_name(string $n): string
-{
-    // Google can return a nickname in quotes, e.g. Fred "Fred": keep the plain name.
-    $n = preg_replace('/\s*["\x{201C}\x{201D}\x{00AB}\x{00BB}][^"\x{201C}\x{201D}\x{00AB}\x{00BB}]*["\x{201C}\x{201D}\x{00AB}\x{00BB}]\s*/u', ' ', $n);
-    return mb_substr(trim(preg_replace('/\s+/u', ' ', $n)), 0, 120);
-}
-
 function avatar(array $u): string
 {
     $initial = h(mb_strtoupper(mb_substr($u['name'] ?: $u['email'], 0, 1)));

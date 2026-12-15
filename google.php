@@ -57,7 +57,7 @@ if (empty($info['sub']) || empty($info['email']) || empty($info['email_verified'
 
 $gid = (string)$info['sub'];
 $email = norm_email((string)$info['email']);
-$name = clean_name((string)($info['name'] ?? ''));
+$name = mb_substr(trim((string)($info['name'] ?? '')), 0, 120);
 $avatar = isset($info['picture']) ? mb_substr((string)$info['picture'], 0, 500) : null;
 
 $u = find_user('google_id', $gid);
@@ -66,8 +66,8 @@ if (!$u && ($u = find_user('email', $email))) {
     q('UPDATE users SET google_id = ?, email_verified_at = COALESCE(email_verified_at, ?) WHERE id = ?', [$gid, now(), $u['id']]);
 }
 if ($u) {
-    $keep = clean_name((string)$u['name']);
-    q('UPDATE users SET avatar_url = ?, name = ? WHERE id = ?', [$avatar, $keep !== '' ? $keep : $name, $u['id']]);
+    // The name is the one Google sends, as it is.
+    q('UPDATE users SET avatar_url = ?, name = CASE WHEN ? <> \'\' THEN ? ELSE name END WHERE id = ?', [$avatar, $name, $name, $u['id']]);
     $u = find_user('id', $u['id']);
 } else {
     $u = create_user($email, $name, null, $gid, $avatar, true);
