@@ -13,6 +13,7 @@ function db(): PDO
     try {
         $pdo->query('SELECT name_locked FROM users LIMIT 1');
         $pdo->query('SELECT 1 FROM requests LIMIT 1');
+        $pdo->query('SELECT 1 FROM waivers LIMIT 1');
     } catch (PDOException $e) {
         migrate($pdo);
     }
@@ -68,6 +69,27 @@ function migrate(PDO $pdo): void
         ip VARCHAR(45) NOT NULL,
         status VARCHAR(10) NOT NULL DEFAULT 'new',
         created_at DATETIME NOT NULL
+    )$tail");
+
+    // Signed participation waivers. A new row each time a member signs again; the latest counts.
+    $pdo->exec("CREATE TABLE IF NOT EXISTS waivers (
+        id $id,
+        user_id $ref NOT NULL,
+        version VARCHAR(20) NOT NULL,
+        full_name VARCHAR(120) NOT NULL,
+        dob DATE NOT NULL,
+        phone VARCHAR(40) NOT NULL,
+        emergency_name VARCHAR(120) NOT NULL,
+        emergency_phone VARCHAR(40) NOT NULL,
+        conditions VARCHAR(255) NOT NULL DEFAULT '',
+        health_notes TEXT NULL,
+        guardian_name VARCHAR(120) NULL,
+        photo_consent SMALLINT NOT NULL DEFAULT 0,
+        signature VARCHAR(120) NOT NULL,
+        lang VARCHAR(2) NOT NULL,
+        ip VARCHAR(45) NOT NULL,
+        user_agent VARCHAR(255) NOT NULL DEFAULT '',
+        signed_at DATETIME NOT NULL
     )$tail");
 
     $pdo->exec("CREATE TABLE IF NOT EXISTS login_attempts (

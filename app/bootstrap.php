@@ -69,3 +69,4 @@ require __DIR__ . '/i18n.php';
 require __DIR__ . '/auth.php';
 require __DIR__ . '/mail.php';
 require __DIR__ . '/view.php';
+require __DIR__ . '/waiver.php';

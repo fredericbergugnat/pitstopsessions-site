@@ -54,3 +54,16 @@ form.sts{display:flex;gap:6px;background:none;border:0;padding:0}
 .st-contacted[aria-pressed=true]{background:#16697a;color:#fff}
 .st-done[aria-pressed=true]{background:#d5e2e1;color:#10262d}
 tr.r-done td{opacity:.7}
+textarea{font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:90px;width:100%;resize:vertical}
+.waiver{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:18px;font-size:16px}
+.waiver p{margin:0 0 .8em}
+main form h2{margin:.6em 0 0;font-size:19px}
+label.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:16px}
+label.chk input{width:22px;height:22px;min-height:0;margin-top:2px;flex:none;accent-color:var(--teal)}
+label.chk.strong{font-weight:700}
+.wbox{border-radius:16px;padding:16px 20px;margin:0 0 18px}
+.wbox h2{margin:0 0 4px;font-size:19px}
+.wbox.todo{background:var(--yel);color:#10262d}
+.wbox.todo .btn{background:#10262d;color:#fff}
+.wbox.ok{background:var(--card);border:1px solid var(--line)}
+.wbox .btn{display:inline-flex;align-items:center;text-decoration:none}

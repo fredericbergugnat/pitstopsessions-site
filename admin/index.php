@@ -2,6 +2,8 @@
 require dirname(__DIR__) . '/app/bootstrap.php';
 require_admin();
 $users = q('SELECT * FROM users ORDER BY created_at DESC')->fetchAll();
+$wv = [];
+foreach (q('SELECT user_id, MAX(signed_at) AS at FROM waivers GROUP BY user_id')->fetchAll() as $x) $wv[$x['user_id']] = $x['at'];
 $STATUSES = ['new', 'contacted', 'done', 'spam'];
 
 // One click: change a request's status.
@@ -42,6 +44,7 @@ foreach ($users as $x) {
     $rows .= '<tr><td>' . h($x['name']) . '</td><td>' . h($x['email']) . '</td>'
         . '<td>' . h(implode(' + ', array_filter([$x['password_hash'] ? t('email') : null, $x['google_id'] ? 'Google' : null]))) . '</td>'
         . '<td>' . h($x['email_verified_at'] ? t('yes') : t('no')) . '</td>'
+        . '<td>' . (isset($wv[$x['id']]) ? '<a href="/admin/waiver.php?user=' . (int)$x['id'] . '">' . h(substr($wv[$x['id']], 0, 10)) . '</a>' : h(t('w_none_yet'))) . '</td>'
         . '<td>' . h(t($x['role'] === 'admin' ? 'role_admin' : 'role_member')) . '</td>'
         . '<td>' . h(substr($x['created_at'], 0, 10)) . '</td>'
         . '<td>' . h($x['last_login_at'] ? substr($x['last_login_at'], 0, 16) . ' UTC' : t('never')) . '</td></tr>';
@@ -50,4 +53,4 @@ page(t('admin'), '<h1>' . h(t('admin')) . '</h1><p>' . h(t('admin_intro')) . '</
     . '<h2 id="requests">' . h(t('requests')) . '</h2><div class="tabs">' . $tabs . '</div>'
     . ($reqs ? '<div class="scroll"><table><thead><tr><th>' . h(t('status')) . '</th><th>' . h(t('date')) . ' (UTC)</th><th>' . h(t('type')) . '</th><th>' . h(t('name')) . '</th><th>' . h(t('contact')) . '</th><th>' . h(t('details')) . '</th><th>' . h(t('message')) . '</th></tr></thead><tbody>' . $rr . '</tbody></table></div>' : '<p class="small">' . h(t('no_requests')) . '</p>')
     . '<h2>' . h(t('users')) . ' <span class="count">' . h(t('users_count', ['n' => count($users)])) . '</span></h2>'
-    . '<div class="scroll"><table ><thead><tr><th>' . h(t('name')) . '</th><th>' . h(t('email')) . '</th><th>' . h(t('signin_with')) . '</th><th>' . h(t('verified')) . '</th><th>' . h(t('role')) . '</th><th>' . h(t('member_since')) . '</th><th>' . h(t('last_login')) . '</th></tr></thead><tbody>' . $rows . '</tbody></table></div>', true);
+    . '<div class="scroll"><table ><thead><tr><th>' . h(t('name')) . '</th><th>' . h(t('email')) . '</th><th>' . h(t('signin_with')) . '</th><th>' . h(t('verified')) . '</th><th>' . h(t('waiver')) . '</th><th>' . h(t('role')) . '</th><th>' . h(t('member_since')) . '</th><th>' . h(t('last_login')) . '</th></tr></thead><tbody>' . $rows . '</tbody></table></div>', true);

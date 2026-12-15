@@ -2,6 +2,10 @@
 require dirname(__DIR__) . '/app/bootstrap.php';
 $u = require_login();
 $msg = null;
+$flash = $_SESSION['flash'] ?? null;
+unset($_SESSION['flash']);
+$w = latest_waiver((int)$u['id']);
+$wOk = $w && $w['version'] === WAIVER_VERSION;
 $err = null;
 if (is_post()) {
     csrf_check();
@@ -15,7 +19,10 @@ if (is_post()) {
     }
 }
 page(t('account'), '<div class="who">' . avatar($u) . '<div><h1>' . h(t('welcome', ['name' => $u['name'] ?: $u['email']])) . '</h1><p class="small">' . h($u['email']) . '</p></div></div>'
-    . alert($err) . alert($msg, 'ok')
+    . alert($err) . alert($msg, 'ok') . alert($flash, 'ok')
+    . '<div class="wbox ' . ($wOk ? 'ok' : 'todo') . '"><h2>' . h(t('waiver')) . '</h2><p>'
+    . h($w ? ($wOk ? t('waiver_ok', ['date' => substr($w['signed_at'], 0, 10)]) : t('waiver_old')) : t('waiver_todo'))
+    . '</p><a class="btn" href="/account/waiver.php">' . h($wOk ? t('waiver_update') : t('waiver_sign')) . '</a></div>'
     . '<p>' . h(t('account_intro')) . '</p>'
     . '<dl><dt>' . h(t('role')) . '</dt><dd>' . h(t($u['role'] === 'admin' ? 'role_admin' : 'role_member')) . '</dd>'
     . '<dt>' . h(t('signin_with')) . '</dt><dd>' . h(implode(' + ', array_filter([$u['password_hash'] ? t('email') : null, $u['google_id'] ? 'Google' : null]))) . '</dd>'
