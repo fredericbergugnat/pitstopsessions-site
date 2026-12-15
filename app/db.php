@@ -11,7 +11,7 @@ function db(): PDO
         PDO::ATTR_EMULATE_PREPARES => false,
     ]);
     try {
-        $pdo->query('SELECT 1 FROM users LIMIT 1');
+        $pdo->query('SELECT name_locked FROM users LIMIT 1');
     } catch (PDOException $e) {
         migrate($pdo);
     }
@@ -32,11 +32,19 @@ function migrate(PDO $pdo): void
         avatar_url VARCHAR(500) NULL,
         password_hash VARCHAR(255) NULL,
         google_id VARCHAR(64) NULL UNIQUE,
+        name_locked SMALLINT NOT NULL DEFAULT 0,
         role VARCHAR(20) NOT NULL DEFAULT 'member',
         email_verified_at DATETIME NULL,
         created_at DATETIME NOT NULL,
         last_login_at DATETIME NULL
     )$tail");
+
+    // Columns added after the first release.
+    try {
+        $pdo->exec('ALTER TABLE users ADD COLUMN name_locked SMALLINT NOT NULL DEFAULT 0');
+    } catch (PDOException $e) {
+        // already there
+    }
 
     $pdo->exec("CREATE TABLE IF NOT EXISTS user_tokens (
         id $id,
