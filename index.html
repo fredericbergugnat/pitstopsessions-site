@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pit Stop Sessions</title>
-<meta name="claude:search" content="One-page website for a house of short coaching sessions in Kuala Lumpur: ready-made one-hour sessions with dates, custom sessions built around one specific problem, and a page for coaches who want to run sessions. Bilingual English and French, teal and signal yellow, with a drawn pit board poster in the hero.">
+<meta name="claude:search" content="One-page website for a house of short coaching sessions in Kuala Lumpur: ready-made one-hour sessions (On the Menu) and custom sessions built around one specific problem (Off the Menu). Bilingual English and French, teal and signal yellow, with a drawn pit board poster in the hero.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
@@ -81,6 +81,7 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 @media(max-width:640px){.row{grid-template-columns:76px minmax(0,1fr)}.right{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}.date b{font-size:24px}}
 
 /* custom */
+.lead{font-size:clamp(19px,2vw,22px);font-weight:700;margin-bottom:.6em}
 .custom{background:var(--paper)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
 @media(max-width:820px){.two{grid-template-columns:1fr}}
@@ -128,8 +129,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
    Pit Stop Sessions
   </a>
   <div class="links">
-   <a href="#sessions"><span lang="en">Sessions</span><span lang="fr">Sessions</span></a>
-   <a href="#custom"><span lang="en">Custom</span><span lang="fr">Sur mesure</span></a>
+   <a href="#sessions">On the Menu</a>
+   <a href="#custom">Off the Menu</a>
    <!-- <a href="#coaches"><span lang="en">Coaches</span><span lang="fr">Coachs</span></a> -->
    <a href="/login.php"><span lang="en">Log in</span><span lang="fr">Connexion</span></a>
   </div>
@@ -148,8 +149,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
    <p lang="en">Life keeps the pace high. A pit stop is a short, fresh session where you pull in, sort out one thing that weighs on you, and go back out lighter. No programme, no commitment.</p>
    <p lang="fr">La vie roule vite. Un pit stop, c'est une séance courte et rafraîchissante : tu t'arrêtes, tu règles une chose qui te pèse, et tu repars plus léger. Pas de programme, pas d'engagement.</p>
    <div class="ctas">
-    <a class="btn" href="#sessions"><span lang="en">See the next sessions</span><span lang="fr">Voir les prochaines sessions</span></a>
-    <a class="btn ghost" href="#custom"><span lang="en">Ask for a custom session</span><span lang="fr">Demander une session sur mesure</span></a>
+    <a class="btn" href="#sessions"><span lang="en">See what's on the menu</span><span lang="fr">Voir le menu</span></a>
+    <a class="btn ghost" href="#custom"><span lang="en">Order off the menu</span><span lang="fr">Commander hors menu</span></a>
    </div>
    <ul class="facts">
     <li lang="en">Kuala Lumpur and online</li><li lang="fr">Kuala Lumpur et en ligne</li>
@@ -237,7 +238,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  <div class="wrap">
   <div class="head">
    <div>
-    <h2><span lang="en">Next sessions</span><span lang="fr">Prochaines sessions</span></h2>
+    <h2>On the Menu</h2>
     <p style="margin:0" lang="en">Ready-made sessions on one theme. New dates are coming soon: some sessions run only once, so leave your email to hear first.</p>
     <p style="margin:0" lang="fr">Des sessions prêtes, sur un thème. Les prochaines dates arrivent bientôt : certaines sessions n'ont lieu qu'une fois, alors laisse ton e-mail pour être prévenu en premier.</p>
    </div>
@@ -264,7 +265,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section class="band custom" id="custom">
  <div class="wrap two">
   <div>
-   <h2><span lang="en">Got something specific? We build the session for you.</span><span lang="fr">Un problème précis ? On construit la session pour toi.</span></h2>
+   <h2>Off the Menu</h2>
+   <p class="lead"><span lang="en">Got something specific? We build the session for you.</span><span lang="fr">Un problème précis ? On construit la session pour toi.</span></p>
    <p lang="en">Any topic works. Tell us what is stuck, in one sentence. We design a one-hour session around it, for you alone or for your group, and we run it ourselves or bring in the right coach.</p>
    <p lang="fr">Tous les sujets sont possibles. Dis-nous ce qui coince, en une phrase. On construit une séance d'une heure autour, pour toi seul ou pour ton groupe, et on l'anime nous-mêmes ou on trouve le bon coach.</p>
    <ul class="topics" lang="en">
