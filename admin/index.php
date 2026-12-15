@@ -47,7 +47,7 @@ foreach ($users as $x) {
         . '<td>' . h($x['last_login_at'] ? substr($x['last_login_at'], 0, 16) . ' UTC' : t('never')) . '</td></tr>';
 }
 page(t('admin'), '<h1>' . h(t('admin')) . '</h1><p>' . h(t('admin_intro')) . '</p>'
-    . '<h2 id="requests">' . h(t('requests')) . '</h2><nav class="tabs">' . $tabs . '</nav>'
+    . '<h2 id="requests">' . h(t('requests')) . '</h2><div class="tabs">' . $tabs . '</div>'
     . ($reqs ? '<div class="scroll"><table><thead><tr><th>' . h(t('status')) . '</th><th>' . h(t('date')) . ' (UTC)</th><th>' . h(t('type')) . '</th><th>' . h(t('name')) . '</th><th>' . h(t('contact')) . '</th><th>' . h(t('details')) . '</th><th>' . h(t('message')) . '</th></tr></thead><tbody>' . $rr . '</tbody></table></div>' : '<p class="small">' . h(t('no_requests')) . '</p>')
     . '<h2>' . h(t('users')) . ' <span class="count">' . h(t('users_count', ['n' => count($users)])) . '</span></h2>'
     . '<div class="scroll"><table ><thead><tr><th>' . h(t('name')) . '</th><th>' . h(t('email')) . '</th><th>' . h(t('signin_with')) . '</th><th>' . h(t('verified')) . '</th><th>' . h(t('role')) . '</th><th>' . h(t('member_since')) . '</th><th>' . h(t('last_login')) . '</th></tr></thead><tbody>' . $rows . '</tbody></table></div>', true);
