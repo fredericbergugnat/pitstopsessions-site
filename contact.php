@@ -58,6 +58,12 @@ $text = $labels[$type] . "\n\n"
     . "Language: $lang\n"
     . ($message !== '' ? "\n$message\n" : '')
     . "\nAll requests: " . rtrim(cfg('base_url'), '/') . '/admin/';
-send_notice('[Pit Stop] ' . $labels[$type] . ($name !== '' ? " - $name" : ''), $text, filter_var($contact, FILTER_VALIDATE_EMAIL) ? $contact : null);
+// The request is saved: answer the visitor now, then send the email (SMTP can take a few seconds).
+http_response_code(200);
+echo json_encode(['ok' => true]);
+session_write_close();
+ignore_user_abort(true);
+if (function_exists('litespeed_finish_request')) litespeed_finish_request();
+elseif (function_exists('fastcgi_finish_request')) fastcgi_finish_request();
 
-reply(200, ['ok' => true]);
+send_notice('[Pit Stop] ' . $labels[$type] . ($name !== '' ? " - $name" : ''), $text, filter_var($contact, FILTER_VALIDATE_EMAIL) ? $contact : null);

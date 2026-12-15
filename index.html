@@ -378,7 +378,9 @@ for(const f of document.querySelectorAll('form[data-type]'))f.addEventListener('
  const fd=new FormData(f);fd.append('type',f.dataset.type);fd.append('lang',i?'fr':'en');
  btn.disabled=true;
  try{
-  const r=await fetch('/contact.php',{method:'POST',body:fd,headers:{Accept:'application/json'}});
+  const send=()=>fetch('/contact.php',{method:'POST',body:fd,headers:{Accept:'application/json'}});
+  let r;try{r=await send()}catch(_){r=null}
+  if(!r||r.status>=500){await new Promise(z=>setTimeout(z,2000));r=await send()}
   const j=await r.json().catch(()=>({}));
   if(r.ok&&j.ok){say(f.dataset.type==='notify'?'okn':'ok');f.reset();if(f.id==='f-notify')draw()}
   else say(r.status===429?'busy':j.error==='fields'?'miss':'err',1);
