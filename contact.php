@@ -28,7 +28,7 @@ $name = $field('name', 120);
 $contact = $field('contact', 190);
 $message = $field('message', 2000);
 $lang = ($_POST['lang'] ?? '') === 'fr' ? 'fr' : 'en';
-$sessions = ['any', 'breathe', 'posture', 'kick', 'writing', 'cold', 'reset'];
+$sessions = ['any', 'breathe', 'posture', 'kick', 'writing', 'reset'];
 
 $details = null;
 if ($type === 'custom') {
