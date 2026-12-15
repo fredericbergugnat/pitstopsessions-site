@@ -25,21 +25,26 @@ function smtp_mailer(): PHPMailer
 // Plain-text note to the site's own inbox, with Reply-To set to the visitor when they gave an email.
 function send_notice(string $subject, string $text, ?string $replyTo = null): bool
 {
-    $to = cfg('notify_email', cfg('smtp.from', cfg('smtp.user')));
+    // Goes to every admin email from the config, plus notify_email if set.
+    $to = array_values(array_unique(array_filter(array_map('norm_email', array_merge(
+        (array)cfg('admin_emails', []),
+        [(string)cfg('notify_email', '')]
+    )))));
+    if (!$to) $to = [(string)cfg('smtp.from', cfg('smtp.user'))];
     if ($log = cfg('mail_log')) {
-        file_put_contents($log, "TO: $to\nREPLY-TO: $replyTo\nSUBJECT: $subject\n$text\n----\n", FILE_APPEND);
+        file_put_contents($log, 'TO: ' . implode(', ', $to) . "\nREPLY-TO: $replyTo\nSUBJECT: $subject\n$text\n----\n", FILE_APPEND);
         return true;
     }
     try {
         $m = smtp_mailer();
-        $m->addAddress($to);
+        foreach ($to as $addr) $m->addAddress($addr);
         if ($replyTo) $m->addReplyTo($replyTo);
         $m->Subject = $subject;
         $m->Body = $text;
         $m->send();
         return true;
     } catch (Throwable $e) {
-        error_log('Mail error: ' . $e->getMessage());
+        error_log('[pitstop] Notice email failed: ' . $e->getMessage() . ' / ' . (isset($m) ? $m->ErrorInfo : ''));
         return false;
     }
 }
