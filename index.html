@@ -133,7 +133,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
    <a href="#sessions">On the Menu</a>
    <a href="#custom">Off the Menu</a>
    <!-- <a href="#coaches"><span lang="en">Coaches</span><span lang="fr">Coachs</span></a> -->
-   <a href="/login.php"><span lang="en">Log in</span><span lang="fr">Connexion</span></a>
+   <a href="/login.php" id="acct"><span lang="en">Log in</span><span lang="fr">Connexion</span></a>
   </div>
   <a class="ig" href="https://www.instagram.com/pitstopsessions/" target="_blank" rel="noopener" aria-label="Instagram @pitstopsessions"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a>
   <div class="lang" role="group" aria-label="Language">
@@ -399,6 +399,7 @@ for(const f of document.querySelectorAll('form[data-type]'))f.addEventListener('
 let start='en';
 try{const m=document.cookie.match(/(?:^|; )ps_lang=(en|fr)/);start=localStorage.getItem('ps-lang')||(m&&m[1])||((navigator.language||'').startsWith('fr')?'fr':'en')}catch(e){}
 setLang(start);
+fetch('/me.php',{credentials:'same-origin'}).then(r=>r.json()).then(j=>{if(!j.in)return;const a=document.getElementById('acct');a.href='/account/';a.innerHTML='<span lang="en">My account</span><span lang="fr">Mon compte</span>'}).catch(()=>{});
 }
 </script>
 </body>
