@@ -44,7 +44,8 @@ if ($type === 'custom') {
 }
 
 $recent = (int)q('SELECT COUNT(*) FROM requests WHERE ip = ? AND created_at > ?', [client_ip(), now(-3600)])->fetchColumn();
-if ($recent >= 8) reply(429, ['ok' => false]);
+$isAdmin = ($me = current_user()) && $me['role'] === 'admin'; // admins can test as much as they like
+if ($recent >= 8 && !$isAdmin) reply(429, ['ok' => false]);
 
 q('INSERT INTO requests (type, name, contact, message, details, lang, ip, status, created_at) VALUES (?,?,?,?,?,?,?,?,?)',
     [$type, $name, $contact, $message ?: null, $details, $lang, client_ip(), $spam ? 'spam' : 'new', now()]);
