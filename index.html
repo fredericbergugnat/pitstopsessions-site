@@ -41,6 +41,22 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 .lang{display:flex;background:#ffffff22;border-radius:999px;padding:3px}
 .lang button{min-height:36px;padding:6px 12px;background:transparent;color:#fff}
 .lang button[aria-pressed=true]{background:var(--yel);color:#10262d}
+#menu-btn{display:none;background:transparent;color:#fff;width:46px;height:46px;padding:0;justify-content:center;border-radius:12px}
+#menu-btn span{position:relative;display:block;width:22px;height:2px;background:currentColor;border-radius:2px;transition:background .2s}
+#menu-btn span::before,#menu-btn span::after{content:"";position:absolute;left:0;width:22px;height:2px;background:currentColor;border-radius:2px;transition:transform .2s}
+#menu-btn span::before{transform:translateY(-7px)}#menu-btn span::after{transform:translateY(7px)}
+nav.open #menu-btn span{background:transparent}
+nav.open #menu-btn span::before{transform:rotate(45deg)}nav.open #menu-btn span::after{transform:rotate(-45deg)}
+@media(max-width:760px){
+ nav .wrap{gap:8px}
+ .logo{font-size:16px}
+ #menu-btn{display:inline-flex}
+ nav .links{display:none;order:5;flex-basis:100%;flex-direction:column;gap:0;padding:8px 0 6px;border-top:1px solid #ffffff2a;margin-top:6px}
+ nav.open .links{display:flex}
+ nav .links a{padding:12px 2px;font-size:19px;font-weight:700;border-bottom:1px solid #ffffff1a}
+ nav .links a:last-child{border-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){#menu-btn span,#menu-btn span::before,#menu-btn span::after{transition:none}}
 
 /* hero */
 .hero{background:var(--teal);color:#fff;padding-top:clamp(24px,4vw,56px);padding-bottom:0}
@@ -54,7 +70,7 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 @media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero .txt{padding-bottom:0}}
 
 /* laps */
-.laps{background:var(--yel);color:#10262d;padding-block:clamp(28px,4vw,48px)}
+.laps{background:var(--yel);color:#10262d;padding:clamp(28px,4vw,48px) max(5vw,16px)}
 .laps .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
 .laps b{display:block;font-stretch:125%;font-weight:900;font-size:clamp(28px,3.4vw,40px);line-height:1}
 .laps p{margin:.4em 0 0;font-size:16px}
@@ -129,7 +145,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="15" y="16" width="4" height="18" fill="#cfe5e6"/><rect x="2" y="2" width="30" height="18" rx="3" fill="#ffc93c"/><text x="17" y="15.5" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="11" fill="#0f4c5c">PS</text></svg>
    Pit Stop Sessions
   </a>
-  <div class="links">
+  <div class="links" id="nav-links">
    <a href="#sessions">On the Menu</a>
    <a href="#custom">Off the Menu</a>
    <!-- <a href="#coaches"><span lang="en">Coaches</span><span lang="fr">Coachs</span></a> -->
@@ -140,6 +156,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
    <button type="button" id="l-en" aria-pressed="true">EN</button>
    <button type="button" id="l-fr" aria-pressed="false">FR</button>
   </div>
+  <button type="button" id="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span></button>
  </div>
 </nav>
 
@@ -399,6 +416,11 @@ for(const f of document.querySelectorAll('form[data-type]'))f.addEventListener('
 let start='en';
 try{const m=document.cookie.match(/(?:^|; )ps_lang=(en|fr)/);start=localStorage.getItem('ps-lang')||(m&&m[1])||((navigator.language||'').startsWith('fr')?'fr':'en')}catch(e){}
 setLang(start);
+const nav=document.querySelector('nav'),mb=document.getElementById('menu-btn');
+const setMenu=o=>{nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)};
+mb.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+document.getElementById('nav-links').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 fetch('/me.php',{credentials:'same-origin'}).then(r=>r.json()).then(j=>{if(!j.in)return;const a=document.getElementById('acct');a.href='/account/';a.innerHTML='<span lang="en">My account</span><span lang="fr">Mon compte</span>'}).catch(()=>{});
 }
 </script>
