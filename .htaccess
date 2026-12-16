@@ -16,3 +16,12 @@ RedirectMatch 404 /README\.md$
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>
+
+# PWA: manifest type, and always fetch a fresh service worker.
+AddType application/manifest+json .webmanifest
+<IfModule mod_headers.c>
+  <Files "sw.js">
+    Header set Cache-Control "no-cache"
+    Header set Service-Worker-Allowed "/"
+  </Files>
+</IfModule>

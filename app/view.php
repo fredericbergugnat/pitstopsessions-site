@@ -28,12 +28,13 @@ function page(string $title, string $body, bool $wide = false): void
     $langs = '<a href="' . lang_link('en') . '"' . ($l === 'en' ? ' aria-current="true"' : '') . '>EN</a><a href="' . lang_link('fr') . '"' . ($l === 'fr' ? ' aria-current="true"' : '') . '>FR</a>';
     echo '<!DOCTYPE html><html lang="' . $l . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
         . '<meta name="robots" content="noindex"><title>' . h($title) . ' | Pit Stop Sessions</title>'
+        . '<meta name="theme-color" content="#0f4c5c"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/icon-32.png"><link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pit Stop">'
         . '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         . '<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">'
         . '<link rel="stylesheet" href="/assets/app.css?v=' . @filemtime(dirname(__DIR__) . '/assets/app.css') . '"></head><body>'
         . '<nav><a class="logo" href="/"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><rect x="15" y="16" width="4" height="18" fill="#cfe5e6"/><rect x="2" y="2" width="30" height="18" rx="3" fill="#ffc93c"/><text x="17" y="15.5" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="11" fill="#0f4c5c">PS</text></svg>Pit Stop Sessions</a>'
         . '<div class="links">' . $nav . '</div><div class="lang">' . $langs . '</div></nav>'
-        . '<main class="' . ($wide ? 'wide' : 'card') . '">' . $body . '</main></body></html>';
+        . '<main class="' . ($wide ? 'wide' : 'card') . '">' . $body . '</main><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(function(){});</script></body></html>';
 }
 
 function avatar(array $u): string

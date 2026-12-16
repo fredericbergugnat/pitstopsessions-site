@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pit Stop Sessions</title>
+<meta name="theme-color" content="#0f4c5c">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/icon-16.png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pit Stop">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="claude:search" content="One-page website for a house of short coaching sessions in Kuala Lumpur: ready-made one-hour open sessions and custom sessions built around one specific problem. Bilingual English and French, teal and signal yellow, with a drawn pit board poster in the hero.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -426,6 +436,7 @@ document.getElementById('nav-links').addEventListener('click',e=>{if(e.target.cl
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 fetch('/me.php',{credentials:'same-origin'}).then(r=>r.json()).then(j=>{if(!j.in)return;const a=document.getElementById('acct');a.href='/account/';a.innerHTML='<span lang="en">My account</span><span lang="fr">Mon compte</span>'}).catch(()=>{});
 }
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 </script>
 </body>
 </html>
