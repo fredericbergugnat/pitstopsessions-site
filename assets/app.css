@@ -67,3 +67,7 @@ label.chk.strong{font-weight:700}
 .wbox.todo .btn{background:#10262d;color:#fff}
 .wbox.ok{background:var(--card);border:1px solid var(--line)}
 .wbox .btn{display:inline-flex;align-items:center;text-decoration:none}
+.wbox.app{position:relative;background:var(--card);border:2px solid var(--yel)}
+.wbox.app[hidden],.wbox.app [hidden]{display:none}
+.wbox.app .ios{font-weight:700}
+.wbox.app .x{position:absolute;top:8px;right:10px;background:none;border:0;font-size:24px;line-height:1;cursor:pointer;color:inherit;padding:4px 8px}

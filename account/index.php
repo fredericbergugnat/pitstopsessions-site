@@ -23,6 +23,17 @@ page(t('account'), '<div class="who">' . avatar($u) . '<div><h1>' . h(t('welcome
     . '<div class="wbox ' . ($wOk ? 'ok' : 'todo') . '"><h2>' . h(t('waiver')) . '</h2><p>'
     . h($w ? ($wOk ? t('waiver_ok', ['date' => substr($w['signed_at'], 0, 10)]) : t('waiver_old')) : t('waiver_todo'))
     . '</p><a class="btn" href="/account/waiver.php">' . h($wOk ? t('waiver_update') : t('waiver_sign')) . '</a></div>'
+    . '<div class="wbox app" id="app-box" hidden><button type="button" class="x" id="app-later" aria-label="' . h(t('app_later')) . '">&times;</button><h2>' . h(t('app_title')) . '</h2><p>' . h(t('app_text')) . '</p>'
+    . '<p class="ios" id="app-ios" hidden>' . h(t('app_ios')) . '</p><button type="button" class="btn" id="app-go" hidden>' . h(t('app_install')) . '</button></div>'
+    . "<script>(function(){var K='ps-app-hide',b=document.getElementById('app-box');"
+    . "var inst=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;"
+    . "try{if(inst||localStorage.getItem(K))return}catch(e){}"
+    . "var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);"
+    . "if(ios){document.getElementById('app-ios').hidden=false;b.hidden=false}"
+    . "var ev;addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;document.getElementById('app-go').hidden=false;b.hidden=false});"
+    . "document.getElementById('app-go').onclick=function(){if(!ev)return;ev.prompt();ev.userChoice.then(function(c){if(c.outcome==='accepted')b.hidden=true;ev=null})};"
+    . "addEventListener('appinstalled',function(){b.hidden=true;try{localStorage.setItem(K,'1')}catch(e){}});"
+    . "document.getElementById('app-later').onclick=function(){b.hidden=true;try{localStorage.setItem(K,'1')}catch(e){}}})();</script>"
     . '<p>' . h(t('account_intro')) . '</p>'
     . '<dl><dt>' . h(t('role')) . '</dt><dd>' . h(t($u['role'] === 'admin' ? 'role_admin' : 'role_member')) . '</dd>'
     . '<dt>' . h(t('signin_with')) . '</dt><dd>' . h(implode(' + ', array_filter([$u['password_hash'] ? t('email') : null, $u['google_id'] ? 'Google' : null]))) . '</dd>'
