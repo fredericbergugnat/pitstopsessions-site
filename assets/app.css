@@ -73,7 +73,7 @@ label.chk.strong{font-weight:700}
 .wbox.app .x{position:absolute;top:8px;right:10px;background:none;border:0;font-size:24px;line-height:1;cursor:pointer;color:inherit;padding:4px 8px}
 .pen{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;margin-left:6px;background:none;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font:inherit;font-size:13px;font-weight:700;color:inherit;cursor:pointer}
 .pen:hover,.pen:focus-visible{background:var(--yel);border-color:var(--yel)}
-.dlg{border:0;border-radius:18px;padding:22px 22px 18px;width:min(92vw,420px);box-shadow:0 20px 60px rgba(15,76,92,.35)}
+.dlg{position:fixed;inset:0;margin:auto;height:fit-content;max-height:90vh;border:0;border-radius:18px;padding:22px 22px 18px;width:min(92vw,420px);box-shadow:0 20px 60px rgba(15,76,92,.35)}
 .dlg::backdrop{background:rgba(15,76,92,.45)}
 .dlg h2{margin:0 0 12px;font-size:20px}
 .dlg .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
