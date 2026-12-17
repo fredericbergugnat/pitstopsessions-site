@@ -45,7 +45,7 @@ AddCharset utf-8 .txt .xml .html
     Header set Cache-Control "max-age=3600"
   </FilesMatch>
   # Keep the offline page and the PWA files out of search results.
-  <FilesMatch "^(offline\.html|manifest\.webmanifest|sw\.js)$">
+  <FilesMatch "^(offline\.html|manifest\.webmanifest|sw\.js|faq-ld\.html)$">
     Header set X-Robots-Tag "noindex"
   </FilesMatch>
 </IfModule>

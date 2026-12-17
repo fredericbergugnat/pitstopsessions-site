@@ -91,6 +91,135 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pit Stop">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script type="application/ld+json" id="faq-ld">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "inLanguage": "en",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is a Pit Stop session?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A one-hour session on one topic. You pull in, work on one thing that weighs on you, and leave with one concrete step you can take the next morning."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Who is it for?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For busy adults whose battery is running low: people who feel overwhelmed, stuck or tired, and want to sort out one thing without signing up for a long programme. No experience needed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I have to commit to several sessions?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Each session stands on its own. Come once, come back when you need another pit stop, or never again. No programme, no subscription."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between Open Sessions and Your Session?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open Sessions are ready-made sessions on one theme, in a small group, with a set date. Your Session is built for you: you tell us what is stuck, and we design a one-hour session around it, for you alone or for your group."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What happens during a session?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "We work on one precise thing with whatever helps most: the body, the breath, the mind, a conversation. Every session ends with one step you take home."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where do sessions take place?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In person in Kuala Lumpur, live online, or as a recording you watch when it suits you. Each session shows its format."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "In which language?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "English or French. Each session shows its language, and a custom session runs in the language you prefer."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many people are in a group?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Small groups, so everyone gets attention. The maximum is shown with each session. One-to-one sessions are also possible."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need to be fit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Some sessions include gentle movement, breathing or posture work, and everything is adapted to your level. Tell us about any health condition before the session. There are no extreme practices."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is this therapy?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Pit Stop Sessions is coaching, not medical or psychological treatment. If you are going through a crisis or have a health concern, please see a doctor or a mental health professional."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I book, and when are the next dates?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "New dates are coming soon. Leave your email under Open Sessions and you will hear first, since some sessions run only once. For a custom session, send your request and we get back to you."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much does it cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The price is shown with each session when its date opens. For a custom session, we send you a price after your request, depending on the format and the number of people."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need an account?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not to ask a question or send a request. An account lets you keep your details and sign the participation form once, before your first session."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I bring friends, family or colleagues?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Ask for Your Session, choose \"A group\", and we build the session for all of you."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "I still have a question.",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Write to contact@pitstopsessions.com or send a message on Instagram @pitstopsessions."
+   }
+  }
+ ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
@@ -186,6 +315,14 @@ nav.open #menu-btn span::before{transform:rotate(45deg)}nav.open #menu-btn span:
 .note{font-size:14px;color:var(--soft);margin-top:12px}
 @media(max-width:640px){.row{grid-template-columns:76px minmax(0,1fr)}.right{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}.date b{font-size:24px}}
 
+/* faq */
+.faq .qa{max-width:860px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 2px;font-weight:750;font-size:19px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:999px;background:var(--yel);color:#10262d;font-weight:900;font-size:20px}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{color:var(--soft);margin:0 2px 18px}
 /* custom */
 .lead{font-size:clamp(19px,2vw,22px);font-weight:700;margin-bottom:.6em}
 .custom{background:var(--paper)}
@@ -237,6 +374,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="links" id="nav-links">
    <a href="#sessions"><span lang="en">Open Sessions</span><span lang="fr">Sessions ouvertes</span></a>
    <a href="#custom"><span lang="en">Your Session</span><span lang="fr">Ta session</span></a>
+   <a href="#faq">FAQ</a>
    <!-- <a href="#coaches"><span lang="en">Coaches</span><span lang="fr">Coachs</span></a> -->
    <a href="/login.php" id="acct"><span lang="en">Log in</span><span lang="fr">Connexion</span></a>
   </div>
@@ -434,6 +572,74 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <button class="btn" type="submit"><span lang="en">Propose my session</span><span lang="fr">Proposer ma session</span></button>
     <div class="ok" role="status"></div>
    </form>
+  </div>
+ </div>
+</section>
+
+<section class="band faq" id="faq">
+ <div class="wrap">
+  <h2><span lang="en">Questions</span><span lang="fr">Questions</span></h2>
+  <div class="qa">
+ <details>
+  <summary><span lang="en">What is a Pit Stop session?</span><span lang="fr">C'est quoi, une session Pit Stop ?</span></summary>
+  <p lang="en">A one-hour session on one topic. You pull in, work on one thing that weighs on you, and leave with one concrete step you can take the next morning.</p><p lang="fr">Une séance d'une heure sur un seul sujet. Tu t'arrêtes, tu travailles une chose qui te pèse, et tu repars avec un pas concret à faire dès le lendemain matin.</p>
+ </details>
+ <details>
+  <summary><span lang="en">Who is it for?</span><span lang="fr">C'est pour qui ?</span></summary>
+  <p lang="en">For busy adults whose battery is running low: people who feel overwhelmed, stuck or tired, and want to sort out one thing without signing up for a long programme. No experience needed.</p><p lang="fr">Pour les adultes pressés dont la batterie est à plat : les personnes débordées, bloquées ou fatiguées, qui veulent régler une chose sans s'engager dans un long programme. Aucune expérience nécessaire.</p>
+ </details>
+ <details>
+  <summary><span lang="en">Do I have to commit to several sessions?</span><span lang="fr">Est-ce que je dois m'engager sur plusieurs séances ?</span></summary>
+  <p lang="en">No. Each session stands on its own. Come once, come back when you need another pit stop, or never again. No programme, no subscription.</p><p lang="fr">Non. Chaque séance se suffit à elle-même. Tu viens une fois, tu reviens quand tu as besoin d'un nouveau pit stop, ou jamais. Pas de programme, pas d'abonnement.</p>
+ </details>
+ <details>
+  <summary><span lang="en">What is the difference between Open Sessions and Your Session?</span><span lang="fr">Quelle différence entre les Sessions ouvertes et Ta session ?</span></summary>
+  <p lang="en">Open Sessions are ready-made sessions on one theme, in a small group, with a set date. Your Session is built for you: you tell us what is stuck, and we design a one-hour session around it, for you alone or for your group.</p><p lang="fr">Les Sessions ouvertes sont des séances prêtes sur un thème, en petit groupe, à une date fixée. Ta session est construite pour toi : tu nous dis ce qui coince, et on prépare une séance d'une heure autour, pour toi seul ou pour ton groupe.</p>
+ </details>
+ <details>
+  <summary><span lang="en">What happens during a session?</span><span lang="fr">Comment se passe une séance ?</span></summary>
+  <p lang="en">We work on one precise thing with whatever helps most: the body, the breath, the mind, a conversation. Every session ends with one step you take home.</p><p lang="fr">On travaille une chose précise avec ce qui aide le plus : le corps, le souffle, la tête, l'échange. Chaque séance se termine par un pas que tu emportes chez toi.</p>
+ </details>
+ <details>
+  <summary><span lang="en">Where do sessions take place?</span><span lang="fr">Où ont lieu les séances ?</span></summary>
+  <p lang="en">In person in Kuala Lumpur, live online, or as a recording you watch when it suits you. Each session shows its format.</p><p lang="fr">En personne à Kuala Lumpur, en ligne en direct, ou en replay à regarder quand ça t'arrange. Chaque session indique son format.</p>
+ </details>
+ <details>
+  <summary><span lang="en">In which language?</span><span lang="fr">En quelle langue ?</span></summary>
+  <p lang="en">English or French. Each session shows its language, and a custom session runs in the language you prefer.</p><p lang="fr">En anglais ou en français. Chaque session indique sa langue, et une séance sur mesure se fait dans la langue que tu préfères.</p>
+ </details>
+ <details>
+  <summary><span lang="en">How many people are in a group?</span><span lang="fr">Combien de personnes par groupe ?</span></summary>
+  <p lang="en">Small groups, so everyone gets attention. The maximum is shown with each session. One-to-one sessions are also possible.</p><p lang="fr">Des petits groupes, pour que chacun ait sa place. Le maximum est indiqué pour chaque session. Les séances en solo sont aussi possibles.</p>
+ </details>
+ <details>
+  <summary><span lang="en">Do I need to be fit?</span><span lang="fr">Faut-il être en forme ?</span></summary>
+  <p lang="en">No. Some sessions include gentle movement, breathing or posture work, and everything is adapted to your level. Tell us about any health condition before the session. There are no extreme practices.</p><p lang="fr">Non. Certaines séances incluent un peu de mouvement, de respiration ou de posture, et tout s'adapte à ton niveau. Signale-nous tout problème de santé avant la séance. Aucune pratique extrême.</p>
+ </details>
+ <details>
+  <summary><span lang="en">Is this therapy?</span><span lang="fr">Est-ce une thérapie ?</span></summary>
+  <p lang="en">No. Pit Stop Sessions is coaching, not medical or psychological treatment. If you are going through a crisis or have a health concern, please see a doctor or a mental health professional.</p><p lang="fr">Non. Pit Stop Sessions, c'est du coaching, pas un traitement médical ou psychologique. Si tu traverses une crise ou as un souci de santé, consulte un médecin ou un professionnel de la santé mentale.</p>
+ </details>
+ <details>
+  <summary><span lang="en">How do I book, and when are the next dates?</span><span lang="fr">Comment réserver, et quelles sont les prochaines dates ?</span></summary>
+  <p lang="en">New dates are coming soon. Leave your email under Open Sessions and you will hear first, since some sessions run only once. For a custom session, send your request and we get back to you.</p><p lang="fr">Les prochaines dates arrivent bientôt. Laisse ton e-mail dans les Sessions ouvertes pour être prévenu en premier, car certaines sessions n'ont lieu qu'une fois. Pour une séance sur mesure, envoie ta demande et on te répond.</p>
+ </details>
+ <details>
+  <summary><span lang="en">How much does it cost?</span><span lang="fr">Combien ça coûte ?</span></summary>
+  <p lang="en">The price is shown with each session when its date opens. For a custom session, we send you a price after your request, depending on the format and the number of people.</p><p lang="fr">Le prix est indiqué avec chaque session quand sa date est ouverte. Pour une séance sur mesure, on t'envoie un prix après ta demande, selon le format et le nombre de personnes.</p>
+ </details>
+ <details>
+  <summary><span lang="en">Do I need an account?</span><span lang="fr">Faut-il créer un compte ?</span></summary>
+  <p lang="en">Not to ask a question or send a request. An account lets you keep your details and sign the participation form once, before your first session.</p><p lang="fr">Pas pour poser une question ou envoyer une demande. Un compte te permet de garder tes informations et de signer une seule fois le formulaire de participation, avant ta première séance.</p>
+ </details>
+ <details>
+  <summary><span lang="en">Can I bring friends, family or colleagues?</span><span lang="fr">Puis-je venir avec des amis, ma famille ou des collègues ?</span></summary>
+  <p lang="en">Yes. Ask for Your Session, choose "A group", and we build the session for all of you.</p><p lang="fr">Oui. Demande Ta session, choisis « Un groupe », et on construit la séance pour vous tous.</p>
+ </details>
+ <details>
+  <summary><span lang="en">I still have a question.</span><span lang="fr">J'ai encore une question.</span></summary>
+  <p lang="en">Write to contact@pitstopsessions.com or send a message on Instagram @pitstopsessions.</p><p lang="fr">Écris à contact@pitstopsessions.com ou envoie un message sur Instagram @pitstopsessions.</p>
+ </details>
   </div>
  </div>
 </section>

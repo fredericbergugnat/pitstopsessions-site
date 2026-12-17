@@ -41,6 +41,12 @@ foreach ($swap as $from => $to) {
     $html = str_replace($from, $to, $html);
 }
 
+// French FAQ structured data (fr/faq-ld.html) replaces the English block.
+$faqFr = @file_get_contents(__DIR__ . '/faq-ld.html');
+if ($faqFr !== false) {
+    $html = preg_replace('~<script type="application/ld\+json" id="faq-ld">.*?</script>\n?~s', addcslashes($faqFr, '\\$'), $html, 1);
+}
+
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-cache');
 header('Content-Language: fr');
