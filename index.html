@@ -110,7 +110,7 @@
    "name": "Who is it for?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "For busy adults whose battery is running low: people who feel overwhelmed, stuck or tired, and want to sort out one thing without signing up for a long programme. No experience needed."
+    "text": "For busy adults whose battery is running low: people who feel overwhelmed, stuck or tired, and want to sort out one thing without signing up for a long programme. No experience needed. Sessions sit on two sides: Life (confidence, relationships, energy and calm, fresh starts) and Work (success, focus, leading people, resilience)."
    }
   },
   {
@@ -294,6 +294,25 @@ nav.open #menu-btn span::before{transform:rotate(45deg)}nav.open #menu-btn span:
 .laps p{margin:.4em 0 0;font-size:16px}
 @media(max-width:700px){.laps .wrap{grid-template-columns:1fr}}
 
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* topics */
+.themes .tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin-top:24px}
+.track{border-radius:14px;padding:clamp(18px,2.5vw,28px);background:var(--paper)}
+.track-work{background:var(--teal);color:#fff}
+.track-work p{color:#d9ecec}
+.track h3{font-size:clamp(26px,3vw,34px);font-stretch:125%;margin:0 0 .2em}
+.topics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.topic{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border-radius:10px;padding:12px 14px;background:var(--bg);color:var(--ink);font-weight:400;font-size:15px;line-height:1.3;box-shadow:inset 0 0 0 1px var(--line)}
+.topic b{font-size:17px;font-stretch:110%}
+.track-work .topic{background:#0f3540;color:#fff;box-shadow:inset 0 0 0 1px #ffffff2a}
+.topic:hover{box-shadow:inset 0 0 0 2px var(--yel)}
+@media(max-width:820px){.themes .tracks{grid-template-columns:1fr}}
+@media(max-width:420px){.topics-grid{grid-template-columns:1fr}}
+.filterbar{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.filterbar select{font:inherit;font-size:15px;min-height:44px;border-radius:999px;padding:8px 14px;border:0;background:var(--paper);color:var(--ink)}
+.row .tag{background:var(--yel);color:#10262d;border-radius:6px;padding:0 8px;font-weight:700}
+.empty{padding:22px 12px;color:#d9ecec}
+.empty a{color:var(--yel)}
 /* sessions board */
 .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 .filters{display:flex;gap:8px;flex-wrap:wrap}
@@ -372,6 +391,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
    Pit Stop Sessions
   </a>
   <div class="links" id="nav-links">
+   <a href="#topics"><span lang="en">Topics</span><span lang="fr">Thèmes</span></a>
    <a href="#sessions"><span lang="en">Open Sessions</span><span lang="fr">Sessions ouvertes</span></a>
    <a href="#custom"><span lang="en">Your Session</span><span lang="fr">Ta session</span></a>
    <a href="#faq">FAQ</a>
@@ -392,8 +412,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  <div class="wrap">
   <div class="txt">
    <h1><span lang="en">One hour. One topic. You leave with one step.</span><span lang="fr">Une heure. Un sujet. Tu repars avec un pas.</span></h1>
-   <p lang="en">Life keeps the pace high. A pit stop is a short, fresh session where you pull in, sort out one thing that weighs on you, and go back out lighter. No programme, no commitment.</p>
-   <p lang="fr">La vie roule vite. Un pit stop, c'est une séance courte et rafraîchissante : tu t'arrêtes, tu règles une chose qui te pèse, et tu repars plus léger. Pas de programme, pas d'engagement.</p>
+   <p lang="en">Life and work keep the pace high. A pit stop is a short, fresh session where you pull in, sort out one thing that weighs on you, at home or at work, and go back out lighter. No programme, no commitment.</p>
+   <p lang="fr">La vie et le travail roulent vite. Un pit stop, c'est une séance courte et rafraîchissante : tu t'arrêtes, tu règles une chose qui te pèse, dans ta vie ou au travail, et tu repars plus léger. Pas de programme, pas d'engagement.</p>
    <div class="ctas">
     <a class="btn" href="#sessions"><span lang="en">See open sessions</span><span lang="fr">Voir les sessions ouvertes</span></a>
     <a class="btn ghost" href="#custom"><span lang="en">Ask for your own session</span><span lang="fr">Demander ta session</span></a>
@@ -480,20 +500,55 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  </div>
 </section>
 
+<section class="band themes" id="topics">
+ <div class="wrap">
+  <h2><span lang="en">Two sides, eight topics</span><span lang="fr">Deux univers, huit thèmes</span></h2>
+  <p lang="en">Every session sits in one topic. Pick the one that speaks to you to see its sessions.</p>
+  <p lang="fr">Chaque session appartient à un thème. Choisis celui qui te parle pour voir ses sessions.</p>
+  <div class="tracks">
+  <div class="track track-life">
+   <h3><span lang="en">Life</span><span lang="fr">Vie</span></h3>
+   <p lang="en">For your everyday life, on your own or with the people close to you.</p><p lang="fr">Pour ta vie de tous les jours, seul ou avec tes proches.</p>
+   <div class="topics-grid">
+    <button type="button" class="topic" data-topic="energy"><b><span lang="en">Energy &amp; Calm</span><span lang="fr">Énergie et calme</span></b><span lang="en">Stress, sleep, running on empty</span><span lang="fr">Stress, sommeil, batterie à plat</span></button>
+    <button type="button" class="topic" data-topic="strength"><b><span lang="en">Inner Strength</span><span lang="fr">Force intérieure</span></b><span lang="en">Confidence, feeling enough</span><span lang="fr">Confiance, se sentir à la hauteur</span></button>
+    <button type="button" class="topic" data-topic="relationship"><b><span lang="en">Relationship</span><span lang="fr">Relations</span></b><span lang="en">Partner, family, boundaries</span><span lang="fr">Couple, famille, limites</span></button>
+    <button type="button" class="topic" data-topic="fresh"><b><span lang="en">Fresh Start</span><span lang="fr">Nouveau départ</span></b><span lang="en">Transitions, meaning, reinventing yourself</span><span lang="fr">Transitions, sens, se réinventer</span></button>
+   </div>
+  </div>
+  <div class="track track-work">
+   <h3><span lang="en">Work</span><span lang="fr">Travail</span></h3>
+   <p lang="en">For professionals, managers and teams.</p><p lang="fr">Pour les professionnels, les managers et les équipes.</p>
+   <div class="topics-grid">
+    <button type="button" class="topic" data-topic="success"><b><span lang="en">Success</span><span lang="fr">Réussite</span></b><span lang="en">Goals, decisions, taking action</span><span lang="fr">Objectifs, décisions, passer à l’action</span></button>
+    <button type="button" class="topic" data-topic="focus"><b><span lang="en">Focus</span><span lang="fr">Concentration</span></b><span lang="en">Overload, priorities, attention</span><span lang="fr">Surcharge, priorités, attention</span></button>
+    <button type="button" class="topic" data-topic="leading"><b><span lang="en">Leading People</span><span lang="fr">Mener les autres</span></b><span lang="en">Communication, teams, conflict</span><span lang="fr">Communication, équipes, conflits</span></button>
+    <button type="button" class="topic" data-topic="resilience"><b><span lang="en">Resilience</span><span lang="fr">Résilience</span></b><span lang="en">Handling pressure, avoiding burnout</span><span lang="fr">Tenir sous pression, éviter le burn-out</span></button>
+   </div>
+  </div>
+  </div>
+ </div>
+</section>
+
 <section class="band" id="sessions">
  <div class="wrap">
   <div class="head">
    <div>
     <h2><span lang="en">Open Sessions</span><span lang="fr">Sessions ouvertes</span></h2>
-    <p style="margin:0" lang="en">Ready-made sessions on one theme. New dates are coming soon: some sessions run only once, so leave your email to hear first.</p>
-    <p style="margin:0" lang="fr">Des sessions prêtes, sur un thème. Les prochaines dates arrivent bientôt : certaines sessions n'ont lieu qu'une fois, alors laisse ton e-mail pour être prévenu en premier.</p>
+    <p style="margin:0" lang="en">Ready-made sessions on one topic, for life or for work. New dates are coming soon: some sessions run only once, so leave your email to hear first.</p>
+    <p style="margin:0" lang="fr">Des sessions prêtes, sur un thème, pour la vie ou le travail. Les prochaines dates arrivent bientôt : certaines sessions n'ont lieu qu'une fois, alors laisse ton e-mail pour être prévenu en premier.</p>
    </div>
-   <div class="filters" role="group" aria-label="Format">
-    <button type="button" data-f="all" aria-pressed="true"><span lang="en">All</span><span lang="fr">Toutes</span></button>
-    <button type="button" data-f="kl" aria-pressed="false"><span lang="en">In person</span><span lang="fr">En personne</span></button>
-    <button type="button" data-f="live" aria-pressed="false"><span lang="en">Live online</span><span lang="fr">En ligne</span></button>
-    <button type="button" data-f="rec" aria-pressed="false"><span lang="en">Recorded</span><span lang="fr">Replay</span></button>
+  </div>
+  <div class="filterbar">
+   <div class="filters" role="group" aria-label="Side">
+    <button type="button" data-tr="all" aria-pressed="true"><span lang="en">All</span><span lang="fr">Toutes</span></button>
+    <button type="button" data-tr="life" aria-pressed="false"><span lang="en">Life</span><span lang="fr">Vie</span></button>
+    <button type="button" data-tr="work" aria-pressed="false"><span lang="en">Work</span><span lang="fr">Travail</span></button>
    </div>
+   <label class="sr" for="f-topic">Topic</label>
+   <select id="f-topic"><option value="all" data-en="All topics" data-fr="Tous les thèmes">All topics</option><optgroup label="Life" data-en="Life" data-fr="Vie"><option value="energy" data-en="Energy &amp; Calm" data-fr="Énergie et calme">Energy &amp; Calm</option><option value="strength" data-en="Inner Strength" data-fr="Force intérieure">Inner Strength</option><option value="relationship" data-en="Relationship" data-fr="Relations">Relationship</option><option value="fresh" data-en="Fresh Start" data-fr="Nouveau départ">Fresh Start</option></optgroup><optgroup label="Work" data-en="Work" data-fr="Travail"><option value="success" data-en="Success" data-fr="Réussite">Success</option><option value="focus" data-en="Focus" data-fr="Concentration">Focus</option><option value="leading" data-en="Leading People" data-fr="Mener les autres">Leading People</option><option value="resilience" data-en="Resilience" data-fr="Résilience">Resilience</option></optgroup></select>
+   <label class="sr" for="f-format">Format</label>
+   <select id="f-format"><option value="all" data-en="Any format" data-fr="Tous les formats">Any format</option><option value="kl" data-en="In person" data-fr="En personne">In person</option><option value="live" data-en="Live online" data-fr="En ligne">Live online</option><option value="rec" data-en="Recorded" data-fr="Replay">Recorded</option></select>
   </div>
   <div class="board" id="board"></div>
   <form id="f-notify" class="notify" data-type="notify" novalidate>
@@ -513,8 +568,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div>
    <h2><span lang="en">Your Session</span><span lang="fr">Ta session</span></h2>
    <p class="lead"><span lang="en">Got something specific? We build the session for you.</span><span lang="fr">Un problème précis ? On construit la session pour toi.</span></p>
-   <p lang="en">Any topic works. Tell us what is stuck, in one sentence. We design a one-hour session around it, for you alone or for your group, and we run it ourselves or bring in the right coach.</p>
-   <p lang="fr">Tous les sujets sont possibles. Dis-nous ce qui coince, en une phrase. On construit une séance d'une heure autour, pour toi seul ou pour ton groupe, et on l'anime nous-mêmes ou on trouve le bon coach.</p>
+   <p lang="en">Any topic works, in life or at work. Tell us what is stuck, in one sentence. We design a one-hour session around it, for you alone, your family or your team, and we run it ourselves or bring in the right coach.</p>
+   <p lang="fr">Tous les sujets sont possibles, dans la vie comme au travail. Dis-nous ce qui coince, en une phrase. On construit une séance d'une heure autour, pour toi seul, ta famille ou ton équipe, et on l'anime nous-mêmes ou on trouve le bon coach.</p>
    <ul class="topics" lang="en">
     <li>Stress before a big talk</li><li>Writer's block</li><li>Sleep and racing thoughts</li><li>Energy at 3 pm</li><li>Posture and presence</li><li>A team that runs on empty</li>
    </ul>
@@ -586,7 +641,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  </details>
  <details>
   <summary><span lang="en">Who is it for?</span><span lang="fr">C'est pour qui ?</span></summary>
-  <p lang="en">For busy adults whose battery is running low: people who feel overwhelmed, stuck or tired, and want to sort out one thing without signing up for a long programme. No experience needed.</p><p lang="fr">Pour les adultes pressés dont la batterie est à plat : les personnes débordées, bloquées ou fatiguées, qui veulent régler une chose sans s'engager dans un long programme. Aucune expérience nécessaire.</p>
+  <p lang="en">For busy adults whose battery is running low: people who feel overwhelmed, stuck or tired, and want to sort out one thing without signing up for a long programme. No experience needed. Sessions sit on two sides: Life (confidence, relationships, energy and calm, fresh starts) and Work (success, focus, leading people, resilience).</p><p lang="fr">Pour les adultes pressés dont la batterie est à plat : les personnes débordées, bloquées ou fatiguées, qui veulent régler une chose sans s'engager dans un long programme. Aucune expérience nécessaire. Les sessions se rangent en deux univers : Vie (confiance, relations, énergie et calme, nouveau départ) et Travail (réussite, concentration, mener les autres, résilience).</p>
  </details>
  <details>
   <summary><span lang="en">Do I have to commit to several sessions?</span><span lang="fr">Est-ce que je dois m'engager sur plusieurs séances ?</span></summary>
@@ -657,32 +712,43 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <script>
 {
 const S=[
- {id:'breathe',g:'group',max:8,t:['Breathe out the week','Expirer la semaine'],f:'kl',once:false},
- {id:'posture',g:'group',max:6,t:['Stand like you mean it: posture before you speak','Se tenir droit avant de parler'],f:'kl',once:true},
- {id:'kick',g:'group',max:10,t:['Kick, breathe, sit: kickboxing to empty the head','Frapper, respirer, s\u2019asseoir : le kickboxing pour vider la tête'],f:'kl',once:false},
- {id:'writing',g:'group',max:8,t:['Unstick your writing','Débloquer son écriture'],f:'live',once:true},
- {id:'reset',g:'self',max:0,t:['Five-minute reset for busy days','Cinq minutes pour souffler les jours chargés'],f:'rec',once:false}
+ {id:'breathe',tp:'energy',g:'group',max:8,t:['Breathe out the week','Expirer la semaine'],f:'kl',once:false},
+ {id:'kick',tp:'energy',g:'group',max:10,t:['Kick, breathe, sit: kickboxing to empty the head','Frapper, respirer, s\u2019asseoir : le kickboxing pour vider la tête'],f:'kl',once:false},
+ {id:'posture',tp:'strength',g:'group',max:6,t:['Stand like you mean it: posture before you speak','Se tenir droit avant de parler'],f:'kl',once:true},
+ {id:'boundaries',tp:'relationship',g:'group',max:8,t:['Say no without guilt','Dire non sans culpabiliser'],f:'live',once:false},
+ {id:'writing',tp:'fresh',g:'group',max:8,t:['Unstick your writing','Débloquer son écriture'],f:'live',once:true},
+ {id:'decide',tp:'success',g:'group',max:8,t:['One decision you keep putting off','La décision que tu repousses'],f:'kl',once:false},
+ {id:'overload',tp:'focus',g:'group',max:8,t:['Too much on your plate: pick the one thing','Trop de choses à faire : choisir la seule qui compte'],f:'live',once:false},
+ {id:'talk',tp:'leading',g:'group',max:8,t:['The difficult conversation, without the fight','La conversation difficile, sans conflit'],f:'kl',once:true},
+ {id:'reset',tp:'resilience',g:'self',max:0,t:['Five-minute reset for busy days','Cinq minutes pour souffler les jours chargés'],f:'rec',once:false}
 ];
+const TP={energy:['life',['Energy &amp; Calm','Énergie et calme']],strength:['life',['Inner Strength','Force intérieure']],relationship:['life',['Relationship','Relations']],fresh:['life',['Fresh Start','Nouveau départ']],success:['work',['Success','Réussite']],focus:['work',['Focus','Concentration']],leading:['work',['Leading People','Mener les autres']],resilience:['work',['Resilience','Résilience']]};
+const TRN={life:['Life','Vie'],work:['Work','Travail']};
 const F={kl:['In person','En personne'],live:['Live online','En ligne en direct'],rec:['Recorded','Replay']};
 const board=document.getElementById('board');
 const G=(x,i)=>x.g==='self'?(i?'En autonomie':'Self-paced'):x.g==='solo'?(i?'En solo (1:1)':'One to one'):(i?`Groupe, ${x.max} pers. max`:`Group, max ${x.max} people`);
-let filt='all';
+let filt='all',ftr='all',ftp='all';
 const L=()=>document.documentElement.lang==='fr'?1:0;
 function draw(){
  const i=L();
- board.innerHTML=S.filter(x=>filt==='all'||x.f===filt).map(x=>`<div class="row">
+ const list=S.filter(x=>(filt==='all'||x.f===filt)&&(ftr==='all'||TP[x.tp][0]===ftr)&&(ftp==='all'||x.tp===ftp));
+ for(const o of document.querySelectorAll('#f-topic option,#f-topic optgroup,#f-format option')){const t=o.dataset[i?'fr':'en'];if(o.tagName==='OPTGROUP')o.label=t;else o.textContent=t}
+ board.innerHTML=list.length?list.map(x=>`<div class="row">
   <div class="date soon"><b>${i?'Bientôt':'Soon'}</b></div>
   <div><h3>${x.t[i]}${x.once?`<span class="chip">${i?'Une seule fois':'One time only'}</span>`:''}</h3>
-  <div class="meta"><span class="who">${G(x,i)}</span><span>${F[x.f][i]}</span><span>60 min</span></div></div>
-  <div class="right"><button type="button" class="btn" data-n="${x.id}">${i?'Me prévenir':'Notify me'}</button></div></div>`).join('');
+  <div class="meta"><span class="tag">${TRN[TP[x.tp][0]][i]} \u00b7 ${TP[x.tp][1][i]}</span><span class="who">${G(x,i)}</span><span>${F[x.f][i]}</span><span>60 min</span></div></div>
+  <div class="right"><button type="button" class="btn" data-n="${x.id}">${i?'Me prévenir':'Notify me'}</button></div></div>`).join(''):`<p class="empty">${i?'Pas encore de session sur ce thème. <a href="#custom">Demande ta session</a> : on la construit pour toi.':'No session on this topic yet. <a href="#custom">Ask for your own session</a>: we build it for you.'}</p>`;
  const sel=document.getElementById('n-session'),v=sel.value;
  sel.innerHTML=`<option value="any">${i?'N\u2019importe laquelle':'Any session'}</option>`+S.map(x=>`<option value="${x.id}">${x.t[i]}</option>`).join('');
  if(v)sel.value=v;
 }
 board.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;document.getElementById('n-session').value=b.dataset.n;document.getElementById('f-notify').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});document.getElementById('n-mail').focus({preventScroll:true})});
-for(const b of document.querySelectorAll('.filters button')){
- b.addEventListener('click',()=>{filt=b.dataset.f;for(const o of document.querySelectorAll('.filters button'))o.setAttribute('aria-pressed',o===b);draw()});
-}
+const trBtns=document.querySelectorAll('[data-tr]'),selTp=document.getElementById('f-topic'),selF=document.getElementById('f-format');
+const setTr=v=>{ftr=v;for(const o of trBtns)o.setAttribute('aria-pressed',o.dataset.tr===v)};
+for(const b of trBtns)b.addEventListener('click',()=>{setTr(b.dataset.tr);if(ftp!=='all'&&TP[ftp][0]!==ftr){ftp='all';selTp.value='all'}draw()});
+selTp.addEventListener('change',()=>{ftp=selTp.value;setTr(ftp==='all'?'all':TP[ftp][0]);draw()});
+selF.addEventListener('change',()=>{filt=selF.value;draw()});
+for(const b of document.querySelectorAll('[data-topic]'))b.addEventListener('click',()=>{ftp=b.dataset.topic;selTp.value=ftp;setTr(TP[ftp][0]);draw();document.getElementById('sessions').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 function setLang(l){
  document.documentElement.lang=l;
  document.getElementById('l-en').setAttribute('aria-pressed',l==='en');
