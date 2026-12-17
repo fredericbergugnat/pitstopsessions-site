@@ -231,7 +231,9 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+html,body{overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:visible}body{overflow-x:clip}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif}
 html[lang=en] [lang=fr],html[lang=fr] [lang=en]{display:none!important}
 a{color:inherit}
 h1,h2,h3{font-stretch:125%;font-weight:850;line-height:1.05;margin:0 0 .4em}
@@ -313,6 +315,12 @@ nav.open #menu-btn span::before{transform:rotate(45deg)}nav.open #menu-btn span:
 .row .tag{background:var(--yel);color:#10262d;border-radius:6px;padding:0 8px;font-weight:700}
 .empty{padding:22px 12px;color:#d9ecec}
 .empty a{color:var(--yel)}
+@media(max-width:640px){
+ .band,.laps,body>nav,body>footer{padding-left:max(6vw,22px);padding-right:max(6vw,22px)}
+ .filterbar select{flex:1 1 100%;width:100%;max-width:100%}
+ .board{padding:14px 8px}
+ .row{padding:16px 10px}
+}
 /* sessions board */
 .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 .filters{display:flex;gap:8px;flex-wrap:wrap}
