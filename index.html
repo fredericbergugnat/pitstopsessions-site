@@ -547,6 +547,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
    </div>
    <label class="sr" for="f-topic">Topic</label>
    <select id="f-topic"><option value="all" data-en="All topics" data-fr="Tous les thèmes">All topics</option><optgroup label="Life" data-en="Life" data-fr="Vie"><option value="energy" data-en="Energy &amp; Calm" data-fr="Énergie et calme">Energy &amp; Calm</option><option value="strength" data-en="Inner Strength" data-fr="Force intérieure">Inner Strength</option><option value="relationship" data-en="Relationship" data-fr="Relations">Relationship</option><option value="fresh" data-en="Fresh Start" data-fr="Nouveau départ">Fresh Start</option></optgroup><optgroup label="Work" data-en="Work" data-fr="Travail"><option value="success" data-en="Success" data-fr="Réussite">Success</option><option value="focus" data-en="Focus" data-fr="Concentration">Focus</option><option value="leading" data-en="Leading People" data-fr="Mener les autres">Leading People</option><option value="resilience" data-en="Resilience" data-fr="Résilience">Resilience</option></optgroup></select>
+   <label class="sr" for="f-who">Group or one to one</label>
+   <select id="f-who"><option value="all" data-en="Group or solo" data-fr="Groupe ou solo">Group or solo</option><option value="group" data-en="Group" data-fr="En groupe">Group</option><option value="solo" data-en="One to one" data-fr="En solo (1:1)">One to one</option><option value="self" data-en="Self-paced" data-fr="En autonomie">Self-paced</option></select>
    <label class="sr" for="f-format">Format</label>
    <select id="f-format"><option value="all" data-en="Any format" data-fr="Tous les formats">Any format</option><option value="kl" data-en="In person" data-fr="En personne">In person</option><option value="live" data-en="Live online" data-fr="En ligne">Live online</option><option value="rec" data-en="Recorded" data-fr="Replay">Recorded</option></select>
   </div>
@@ -716,6 +718,7 @@ const S=[
  {id:'kick',tp:'energy',g:'group',max:10,t:['Kick, breathe, sit: kickboxing to empty the head','Frapper, respirer, s\u2019asseoir : le kickboxing pour vider la tête'],f:'kl',once:false},
  {id:'posture',tp:'strength',g:'group',max:6,t:['Stand like you mean it: posture before you speak','Se tenir droit avant de parler'],f:'kl',once:true},
  {id:'boundaries',tp:'relationship',g:'group',max:8,t:['Say no without guilt','Dire non sans culpabiliser'],f:'live',once:false},
+ {id:'chapter',tp:'fresh',g:'solo',max:1,t:['Your next chapter, one to one','Ton prochain chapitre, en solo'],f:'kl',once:false},
  {id:'writing',tp:'fresh',g:'group',max:8,t:['Unstick your writing','Débloquer son écriture'],f:'live',once:true},
  {id:'decide',tp:'success',g:'group',max:8,t:['One decision you keep putting off','La décision que tu repousses'],f:'kl',once:false},
  {id:'overload',tp:'focus',g:'group',max:8,t:['Too much on your plate: pick the one thing','Trop de choses à faire : choisir la seule qui compte'],f:'live',once:false},
@@ -727,12 +730,12 @@ const TRN={life:['Life','Vie'],work:['Work','Travail']};
 const F={kl:['In person','En personne'],live:['Live online','En ligne en direct'],rec:['Recorded','Replay']};
 const board=document.getElementById('board');
 const G=(x,i)=>x.g==='self'?(i?'En autonomie':'Self-paced'):x.g==='solo'?(i?'En solo (1:1)':'One to one'):(i?`Groupe, ${x.max} pers. max`:`Group, max ${x.max} people`);
-let filt='all',ftr='all',ftp='all';
+let filt='all',ftr='all',ftp='all',fwho='all';
 const L=()=>document.documentElement.lang==='fr'?1:0;
 function draw(){
  const i=L();
- const list=S.filter(x=>(filt==='all'||x.f===filt)&&(ftr==='all'||TP[x.tp][0]===ftr)&&(ftp==='all'||x.tp===ftp));
- for(const o of document.querySelectorAll('#f-topic option,#f-topic optgroup,#f-format option')){const t=o.dataset[i?'fr':'en'];if(o.tagName==='OPTGROUP')o.label=t;else o.textContent=t}
+ const list=S.filter(x=>(filt==='all'||x.f===filt)&&(ftr==='all'||TP[x.tp][0]===ftr)&&(ftp==='all'||x.tp===ftp)&&(fwho==='all'||x.g===fwho));
+ for(const o of document.querySelectorAll('#f-topic option,#f-topic optgroup,#f-format option,#f-who option')){const t=o.dataset[i?'fr':'en'];if(o.tagName==='OPTGROUP')o.label=t;else o.textContent=t}
  board.innerHTML=list.length?list.map(x=>`<div class="row">
   <div class="date soon"><b>${i?'Bientôt':'Soon'}</b></div>
   <div><h3>${x.t[i]}${x.once?`<span class="chip">${i?'Une seule fois':'One time only'}</span>`:''}</h3>
@@ -748,6 +751,7 @@ const setTr=v=>{ftr=v;for(const o of trBtns)o.setAttribute('aria-pressed',o.data
 for(const b of trBtns)b.addEventListener('click',()=>{setTr(b.dataset.tr);if(ftp!=='all'&&TP[ftp][0]!==ftr){ftp='all';selTp.value='all'}draw()});
 selTp.addEventListener('change',()=>{ftp=selTp.value;setTr(ftp==='all'?'all':TP[ftp][0]);draw()});
 selF.addEventListener('change',()=>{filt=selF.value;draw()});
+const selW=document.getElementById('f-who');selW.addEventListener('change',()=>{fwho=selW.value;draw()});
 for(const b of document.querySelectorAll('[data-topic]'))b.addEventListener('click',()=>{ftp=b.dataset.topic;selTp.value=ftp;setTr(TP[ftp][0]);draw();document.getElementById('sessions').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 function setLang(l){
  document.documentElement.lang=l;
