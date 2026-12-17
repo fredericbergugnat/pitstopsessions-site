@@ -1,6 +1,16 @@
 Options -Indexes
 DirectoryIndex index.php index.html
 
+# One address for search engines: no www, no /index.html.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+  RewriteRule ^index\.html$ / [R=301,L]
+  RewriteRule ^fr$ /fr/ [R=301,L]
+</IfModule>
+
 # Never serve repository files.
 RedirectMatch 404 /\.git
 RedirectMatch 404 /README\.md$
@@ -25,4 +35,25 @@ AddType text/javascript .js
     Header set Cache-Control "no-cache"
     Header set Service-Worker-Allowed "/"
   </Files>
+</IfModule>
+
+# SEO and AI helper files.
+AddType text/plain .txt
+AddCharset utf-8 .txt .xml .html
+<IfModule mod_headers.c>
+  <FilesMatch "^(robots\.txt|sitemap\.xml|llms\.txt)$">
+    Header set Cache-Control "max-age=3600"
+  </FilesMatch>
+  # Keep the offline page and the PWA files out of search results.
+  <FilesMatch "^(offline\.html|manifest\.webmanifest|sw\.js)$">
+    Header set X-Robots-Tag "noindex"
+  </FilesMatch>
+</IfModule>
+
+# Faster pages (Core Web Vitals): cache images for a week.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/png "access plus 7 days"
+  ExpiresByType image/svg+xml "access plus 7 days"
+  ExpiresByType image/x-icon "access plus 7 days"
 </IfModule>
