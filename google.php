@@ -63,7 +63,9 @@ $avatar = isset($info['picture']) ? mb_substr((string)$info['picture'], 0, 500) 
 $u = find_user('google_id', $gid);
 if (!$u && ($u = find_user('email', $email))) {
     // Same email as an existing account: Google has verified it, so link the two.
-    q('UPDATE users SET google_id = ?, email_verified_at = COALESCE(email_verified_at, ?) WHERE id = ?', [$gid, now(), $u['id']]);
+    // If that account was never verified, someone else may have created it with this email and their
+    // own password: drop that password, so only the real owner (who just proved it with Google) gets in.
+    q('UPDATE users SET google_id = ?, password_hash = CASE WHEN email_verified_at IS NULL THEN NULL ELSE password_hash END, email_verified_at = COALESCE(email_verified_at, ?) WHERE id = ?', [$gid, now(), $u['id']]);
 }
 if ($u) {
     // The name is the one Google sends, as it is.

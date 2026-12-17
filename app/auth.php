@@ -59,10 +59,20 @@ function create_user(string $email, string $name, ?string $hash, ?string $google
     return find_user('email', $email);
 }
 
+// A short fingerprint of the password hash, kept in the session: when the password changes
+// (reset), every other session that was open with the old password is logged out.
+function pw_mark(?string $hash): string
+{
+    return substr(hash('sha256', 'ps|' . (string)$hash), 0, 16);
+}
+
 function login_user(array $u): void
 {
     session_regenerate_id(true);
+    $u = find_user('id', (int)$u['id']) ?? $u; // fresh row, in case the password just changed
     $_SESSION['uid'] = (int)$u['id'];
+    $_SESSION['pwm'] = pw_mark($u['password_hash']);
+    $_SESSION['seen'] = time();
     // The admin list in the config decides who is admin.
     $role = is_admin_email($u['email']) ? 'admin' : ($u['role'] === 'admin' ? 'member' : $u['role']);
     q('UPDATE users SET last_login_at = ?, role = ? WHERE id = ?', [now(), $role, $u['id']]);
@@ -78,7 +88,19 @@ function logout_user(): void
 function current_user(): ?array
 {
     static $u = false;
-    if ($u === false) $u = isset($_SESSION['uid']) ? find_user('id', $_SESSION['uid']) : null;
+    if ($u !== false) return $u;
+    $u = isset($_SESSION['uid']) ? find_user('id', $_SESSION['uid']) : null;
+    // Log out: account gone, password changed since this login, or idle for more than 30 days.
+    if ($u && (!hash_equals($_SESSION['pwm'] ?? '', pw_mark($u['password_hash'])) || time() - (int)($_SESSION['seen'] ?? 0) > 30 * 86400)) $u = null;
+    if (!$u && isset($_SESSION['uid'])) {
+        unset($_SESSION['uid'], $_SESSION['pwm'], $_SESSION['seen']);
+        session_regenerate_id(true);
+    }
+    if ($u) {
+        $_SESSION['seen'] = time();
+        // The admin list in the config decides, on every request: removing an email there takes effect at once.
+        $u['role'] = is_admin_email($u['email']) ? 'admin' : ($u['role'] === 'admin' ? 'member' : $u['role']);
+    }
     return $u;
 }
 
@@ -144,6 +166,24 @@ function record_failure(string $email): void
     if (random_int(1, 50) === 1) q('DELETE FROM login_attempts WHERE created_at < ?', [now(-86400)]);
 }
 
+// Limits emails sent to one address (verification, "account exists"): max 3 per 15 minutes,
+// and 10 per IP, so the form cannot be used to flood someone's inbox.
+function too_many_mails(string $email): bool
+{
+    $since = now(-900);
+    $byEmail = (int)q("SELECT COUNT(*) FROM login_attempts WHERE email = ? AND created_at > ?", ['mail:' . $email, $since])->fetchColumn();
+    $byIp = (int)q("SELECT COUNT(*) FROM login_attempts WHERE ip = ? AND email LIKE 'mail:%' AND created_at > ?", [client_ip(), $since])->fetchColumn();
+    if ($byEmail >= 3 || $byIp >= 10) return true;
+    q('INSERT INTO login_attempts (ip, email, created_at) VALUES (?,?,?)', [client_ip(), mb_substr('mail:' . $email, 0, 190), now()]);
+    return false;
+}
+
+// Same work whether the email exists or not, so response time does not reveal registered emails.
+function dummy_verify(string $pass): void
+{
+    password_verify($pass, '$2y$10$usesomesillystringfore7hnbRJHxXVLeakoG8K30oukPsA.ztMG');
+}
+
 function password_ok(string $p): bool
 {
     return mb_strlen($p) >= 10 && mb_strlen($p) <= 200;
@@ -151,6 +191,7 @@ function password_ok(string $p): bool
 
 function send_verify_email(array $u): void
 {
+    if (too_many_mails($u['email'])) return;
     $link = rtrim(cfg('base_url'), '/') . '/verify.php?t=' . make_token((int)$u['id'], 'verify', 86400);
     send_mail($u['email'], $u['name'], t('mail_verify_subject'), t('mail_verify_body'), $link, t('mail_verify_button'));
 }

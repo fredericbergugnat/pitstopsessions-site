@@ -16,7 +16,7 @@ if (is_post()) {
         $u = find_user('email', $email);
         if ($u && $u['email_verified_at']) {
             // Same answer as a new account, so nobody can test which emails are registered.
-            send_mail($email, $u['name'], t('mail_exists_subject'), t('mail_exists_body'), rtrim(cfg('base_url'), '/') . '/login.php', t('login'));
+            if (!too_many_mails($email)) send_mail($email, $u['name'], t('mail_exists_subject'), t('mail_exists_body'), rtrim(cfg('base_url'), '/') . '/login.php', t('login'));
         } else {
             if ($u) {
                 q('UPDATE users SET name = ?, password_hash = ? WHERE id = ?', [mb_substr($name, 0, 120), password_hash($pass, PASSWORD_DEFAULT), $u['id']]);

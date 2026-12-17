@@ -14,6 +14,7 @@ if (is_post()) {
     else {
         $u = find_user('email', $email);
         if (!$u || !$u['password_hash'] || !password_verify($pass, $u['password_hash'])) {
+            if (!$u || !$u['password_hash']) dummy_verify($pass);
             record_failure($email);
             $err = t('err_login');
         } elseif (!$u['email_verified_at']) {
