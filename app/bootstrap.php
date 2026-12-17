@@ -36,6 +36,8 @@ header('X-Frame-Options: DENY');
 header('Cache-Control: no-store, private');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: strict-origin-when-cross-origin');
+header("Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://accounts.google.com; object-src 'none'");
+if (is_https()) header('Strict-Transport-Security: max-age=15552000');
 
 function cfg(string $key, $default = null)
 {
