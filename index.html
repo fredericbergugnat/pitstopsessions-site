@@ -768,7 +768,7 @@ function setLang(l){
  draw();
 }
 // A click on EN/FR is a manual choice: remember it (also read by the account pages).
-const goLang=l=>{setLang(l);try{localStorage.setItem('ps-lang',l)}catch(e){}document.cookie='ps_lang='+l+';path=/;max-age=31536000;samesite=lax'+(location.protocol==='https:'?';secure':'');try{history.replaceState(null,'',(l==='fr'?'/fr/':'/')+location.hash)}catch(e){}};
+const goLang=l=>{setLang(l);document.cookie='ps_lang_pick='+l+';path=/;max-age=31536000;samesite=lax'+(location.protocol==='https:'?';secure':'');try{history.replaceState(null,'',(l==='fr'?'/fr/':'/')+location.hash)}catch(e){}};
 document.getElementById('l-en').addEventListener('click',()=>goLang('en'));
 document.getElementById('l-fr').addEventListener('click',()=>goLang('fr'));
 const MSG={ok:['Thanks, it is on its way. We will get back to you soon.','Merci, c\u2019est envoyé. On te répond très vite.'],okn:['Done. You will be among the first to know.','C\u2019est noté. Tu seras parmi les premiers prévenus.'],miss:['Fill in every field.','Remplis tous les champs.'],err:['That did not go through. Try again, or write to contact@pitstopsessions.com.','L\u2019envoi n\u2019a pas marché. Réessaie, ou écris à contact@pitstopsessions.com.'],busy:['Too many messages in a short time. Try again later.','Trop de messages en peu de temps. Réessaie plus tard.']};
@@ -794,7 +794,9 @@ const FR_PATH=location.pathname.startsWith('/fr');
 // Language: /fr/ is always French. Otherwise the visitor's own EN/FR choice wins,
 // and without one the browser language decides: French browser -> French, anything else -> English.
 let chosen=null;
-try{const m=document.cookie.match(/(?:^|; )ps_lang=(en|fr)/);chosen=localStorage.getItem('ps-lang')||(m&&m[1])}catch(e){}
+// Only a real click is stored, in the ps_lang_pick cookie shared with the account pages
+// (so a pick made on the login page also applies here). Older automatic values (ps-lang, ps_lang) are ignored.
+try{const m=document.cookie.match(/(?:^|; )ps_lang_pick=(en|fr)/);chosen=m&&m[1]}catch(e){}
 const browserFr=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase().startsWith('fr');
 if(FR_PATH)start='fr';else start=chosen||(browserFr?'fr':'en');
 setLang(start);
