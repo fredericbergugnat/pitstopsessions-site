@@ -32,7 +32,7 @@ function page(string $title, string $body, bool $wide = false): void
         . '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         . '<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">'
         . '<link rel="stylesheet" href="/assets/app.css?v=' . @filemtime(dirname(__DIR__) . '/assets/app.css') . '"></head><body>'
-        . '<nav><a class="logo" href="/"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><rect x="15" y="16" width="4" height="18" fill="#cfe5e6"/><rect x="2" y="2" width="30" height="18" rx="3" fill="#ffc93c"/><text x="17" y="15.5" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="11" fill="#0f4c5c">PS</text></svg>Pit Stop Sessions</a>'
+        . '<nav><a class="logo" href="' . ($l === 'fr' ? '/fr/' : '/') . '"><svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><rect x="15" y="16" width="4" height="18" fill="#cfe5e6"/><rect x="2" y="2" width="30" height="18" rx="3" fill="#ffc93c"/><text x="17" y="15.5" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="11" fill="#0f4c5c">PS</text></svg>Pit Stop Sessions</a>'
         . '<div class="links">' . $nav . '</div><div class="lang">' . $langs . '</div></nav>'
         . '<main class="' . ($wide ? 'wide' : 'card') . '">' . $body . '</main><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(function(){});</script></body></html>';
 }
