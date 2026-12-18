@@ -1,5 +1,6 @@
 <?php
-// English / French. The choice is shared with the public site through the ps_lang cookie.
+// English / French. The choice is shared with the public site through the ps_lang_pick cookie,
+// which is only written when someone picks a language by hand.
 
 function lang(): string
 {
@@ -7,9 +8,9 @@ function lang(): string
     if ($l) return $l;
     if (isset($_GET['lang']) && in_array($_GET['lang'], ['en', 'fr'], true)) {
         $l = $_GET['lang'];
-        setcookie('ps_lang', $l, ['expires' => time() + 31536000, 'path' => '/', 'samesite' => 'Lax', 'secure' => is_https()]);
-    } elseif (in_array($_COOKIE['ps_lang'] ?? '', ['en', 'fr'], true)) {
-        $l = $_COOKIE['ps_lang'];
+        setcookie('ps_lang_pick', $l, ['expires' => time() + 31536000, 'path' => '/', 'samesite' => 'Lax', 'secure' => is_https()]);
+    } elseif (in_array($_COOKIE['ps_lang_pick'] ?? '', ['en', 'fr'], true)) {
+        $l = $_COOKIE['ps_lang_pick'];
     } else {
         $l = str_starts_with(strtolower($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? ''), 'fr') ? 'fr' : 'en';
     }
