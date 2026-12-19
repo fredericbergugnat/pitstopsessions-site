@@ -258,22 +258,31 @@ nav .links a:hover{opacity:1;text-decoration:underline}
 .lang{display:flex;background:#ffffff22;border-radius:999px;padding:3px}
 .lang button{min-height:36px;padding:6px 12px;background:transparent;color:#fff}
 .lang button[aria-pressed=true]{background:var(--yel);color:#10262d}
-#menu-btn{display:none;background:transparent;color:#fff;width:46px;height:46px;padding:0;justify-content:center;border-radius:12px}
-#menu-btn span{position:relative;display:block;width:22px;height:2px;background:currentColor;border-radius:2px;transition:background .2s}
-#menu-btn span::before,#menu-btn span::after{content:"";position:absolute;left:0;width:22px;height:2px;background:currentColor;border-radius:2px;transition:transform .2s}
-#menu-btn span::before{transform:translateY(-7px)}#menu-btn span::after{transform:translateY(7px)}
+#menu-btn{display:inline-flex;align-items:center;justify-content:center;background:#ffffff14;color:#fff;width:58px;height:58px;padding:0;border-radius:14px;border:2px solid #ffffff33}
+#menu-btn:hover{background:var(--yel);color:#10262d;border-color:var(--yel)}
+#menu-btn span{position:relative;display:block;width:30px;height:3px;background:currentColor;border-radius:3px;transition:background .2s}
+#menu-btn span::before,#menu-btn span::after{content:"";position:absolute;left:0;width:30px;height:3px;background:currentColor;border-radius:3px;transition:transform .2s}
+#menu-btn span::before{transform:translateY(-9px)}#menu-btn span::after{transform:translateY(9px)}
+nav .wrap{position:relative}
+nav .links{display:none;position:absolute;right:0;top:calc(100% + 10px);z-index:6;flex-direction:column;gap:0;min-width:320px;background:var(--teal);border:1px solid #ffffff22;border-radius:18px;padding:10px 26px;box-shadow:0 24px 60px #0008}
+nav.open .links{display:flex}
+nav .links a{padding:14px 2px;font-size:24px;font-weight:800;font-stretch:115%;border-bottom:1px solid #ffffff1a;opacity:1}
+nav .links a:last-child{border-bottom:0}
+nav .links a:hover{color:var(--yel);text-decoration:none}
 nav.open #menu-btn span{background:transparent}
 nav.open #menu-btn span::before{transform:rotate(45deg)}nav.open #menu-btn span::after{transform:rotate(-45deg)}
 @media(max-width:760px){
  nav .wrap{gap:8px}
  .logo{flex-direction:column;align-items:flex-start;gap:2px;font-size:12px;line-height:1.1}
  .logo svg{width:30px;height:30px}
- #menu-btn{display:inline-flex}
- nav .links{display:none;order:5;flex-basis:100%;flex-direction:column;gap:0;padding:8px 0 6px;border-top:1px solid #ffffff2a;margin-top:6px}
+ #menu-btn{width:48px;height:48px;border-radius:12px}
+ #menu-btn span,#menu-btn span::before,#menu-btn span::after{width:24px}
+ #menu-btn span::before{transform:translateY(-8px)}#menu-btn span::after{transform:translateY(8px)}
+ nav .links{display:none;position:static;min-width:0;background:none;border:0;border-radius:0;box-shadow:none;order:5;flex-basis:100%;flex-direction:column;gap:0;padding:8px 0 6px;border-top:1px solid #ffffff2a;margin-top:6px}
  nav.open .links{display:flex}
  nav .lang{display:none;order:6;margin:4px 0 10px}
  nav.open .lang{display:flex}
- nav .links a{padding:12px 2px;font-size:19px;font-weight:700;border-bottom:1px solid #ffffff1a}
+ nav .links a{padding:12px 2px;font-size:19px;font-weight:700;font-stretch:100%;border-bottom:1px solid #ffffff1a}
  nav .links a:last-child{border-bottom:0}
 }
 @media (prefers-reduced-motion:reduce){#menu-btn span,#menu-btn span::before,#menu-btn span::after{transition:none}}
@@ -807,6 +816,7 @@ const setMenu=o=>{nav.classList.toggle('open',o);mb.setAttribute('aria-expanded'
 mb.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
 document.getElementById('nav-links').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target))setMenu(false)});
 fetch('/me.php',{credentials:'same-origin'}).then(r=>r.json()).then(j=>{if(!j.in)return;const a=document.getElementById('acct');a.href='/account/';a.innerHTML='<span lang="en">My account</span><span lang="fr">Mon compte</span>'}).catch(()=>{});
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
