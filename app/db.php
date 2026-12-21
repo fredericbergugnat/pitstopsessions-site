@@ -14,6 +14,7 @@ function db(): PDO
         $pdo->query('SELECT name_locked FROM users LIMIT 1');
         $pdo->query('SELECT 1 FROM requests LIMIT 1');
         $pdo->query('SELECT 1 FROM waivers LIMIT 1');
+        $pdo->query('SELECT 1 FROM blog_posts LIMIT 1');
     } catch (PDOException $e) {
         migrate($pdo);
     }
@@ -98,6 +99,8 @@ function migrate(PDO $pdo): void
         email VARCHAR(190) NOT NULL,
         created_at DATETIME NOT NULL
     )$tail");
+
+    blog_migrate($pdo);
 }
 
 function now(int $offset = 0): string

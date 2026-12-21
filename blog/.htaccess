@@ -1,0 +1,7 @@
+# Clean addresses: /blog/my-post, /blog/img/2026/12/abc.jpg
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^img/([0-9]{4}/[0-9]{2}/[a-f0-9]{24}\.(jpg|png|webp|gif))$ img.php?f=$1 [L,QSA]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^([a-z0-9-]+)/?$ post.php?slug=$1 [L,QSA]
+</IfModule>

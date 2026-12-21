@@ -40,3 +40,4 @@ Disallow: /verify.php
 Disallow: /reset.php
 
 Sitemap: https://pitstopsessions.com/sitemap.xml
+Sitemap: https://pitstopsessions.com/blog/sitemap.php
