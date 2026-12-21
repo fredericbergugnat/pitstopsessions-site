@@ -22,6 +22,10 @@ Every session sits on one of two sides and in one topic:
 - [Open Sessions](https://pitstopsessions.com/#sessions): ready-made sessions on one theme, in small groups (in person in Kuala Lumpur, live online, or recorded). Some run only once. Dates are announced to people who leave their email on the site. Example sessions: breathing out a heavy week, kickboxing to empty the head, posture before speaking, saying no without guilt, the decision you keep putting off, picking the one thing when overloaded, the difficult conversation, a five-minute reset for busy days.
 - [Your Session](https://pitstopsessions.com/#custom): a one-hour session designed around one specific problem, for one person or a group. Any topic works. Pit Stop Sessions runs it or brings in the right partner coach.
 
+## Blog
+
+- [Blog](https://pitstopsessions.com/blog/): short, practical articles in English and French, sorted by the same Life and Work topics. Every article is listed in https://pitstopsessions.com/blog/sitemap.php
+
 ## Practical
 
 - Location: Kuala Lumpur, Malaysia, and online.
